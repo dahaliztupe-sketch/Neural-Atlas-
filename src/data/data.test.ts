@@ -120,10 +120,9 @@ test('projects expose 4 main showcase entries plus 1 archive entry (only project
   assert.equal(wanasbrand.visibility, 'public');
   assert.equal(wanasbrand.archiveGroup, 'showcase');
   assert.equal(wanasbrand.featuredOnHome, true);
-  assert.equal(wanasbrand.statusType, 'completed');
-  assert.equal(wanasbrand.statusEn, 'Live');
-  assert.equal(wanasbrand.statusAr, 'منشور');
-  assert.equal(wanasbrand.url, 'https://wanasbrand.vercel.app');
+  assert.equal(wanasbrand.statusType, 'practicing');
+  assert.equal(wanasbrand.statusEn, 'Learning & Practicing');
+  assert.equal(wanasbrand.url, undefined, 'WANASBRAND shows no public link');
 
   for (const slug of ['sanad', 'ruwadverse', 'smartlifeai', 'local-ai-agent']) {
     assert.equal(PROJECTS.some((p) => p.id === slug), false, `${slug} has no repo evidence and is removed`);

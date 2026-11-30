@@ -1236,37 +1236,36 @@ export const PROJECTS: ProjectItem[] = [
     id: 'wanasbrand',
     titleEn: 'WANASBRAND',
     titleAr: 'WANASBRAND — متجر إلكتروني',
-    statusEn: 'Live',
-    statusAr: 'منشور',
-    statusType: 'completed',
+    statusEn: 'Learning & Practicing',
+    statusAr: 'تعلّم وتدريب',
+    statusType: 'practicing',
     visibility: 'public',
     archiveGroup: 'showcase',
     featuredOnHome: true,
-    url: 'https://wanasbrand.vercel.app',
     descriptionEn:
-      'WANASBRAND is my attempt at building an online store in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio, then I fixed and improved it. I learned how a full store works and how to review code I did not write myself. It has no real products and is a template for practice.',
+      'WANASBRAND is my attempt at building an online store template in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio and was AI-assisted, then I fixed and improved it. I learned how a full store works and how to review code I did not write myself. It has no real products or customers, so it is a practice template and not a running business.',
     descriptionAr:
-      'واناس براند تجربتي في بناء متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio ثم أصلحته وحسنته. تعلمت منه كيف يعمل متجر كامل وكيف أراجع كودًا لم أكتبه بنفسي. لا يحتوي منتجات حقيقية، وهو قالب للتجربة.',
+      'واناس براند تجربتي في بناء متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio وبأدوات ذكاء اصطناعي، ثم أصلحته وحسنته. تعلمت منه كيف يعمل متجر كامل وكيف أراجع كودًا لم أكتبه بنفسي. لا يحتوي منتجات ولا عملاء حقيقيين، فهو قالب للتدريب وليس مشروعاً تجارياً قائماً.',
     roleEn: 'AI-Directed Storefront Builder & Product Owner',
     roleAr: 'توجيه البناء بأدوات الذكاء الاصطناعي وإدارة المتجر',
     problemEn:
-      'Building a clean online storefront for handcrafted fashion items with clear product browsing and live deployment.',
+      'Learning how a full online storefront template works: product browsing, cart and cash on delivery.',
     problemAr:
-      'تصميم وإطلاق متجر إلكتروني واضح لعرض الأزياء المصنوعة يدوياً بتجربة تصفح سهلة.',
+      'تعلّم كيف يعمل قالب متجر إلكتروني كامل: تصفح المنتجات والسلة والدفع عند الاستلام.',
     approachEn:
       'Directed AI development tools using Next.js, Firebase, and Vercel deployment workflows.',
     approachAr:
       'بُني بتوجيه أدوات الذكاء الاصطناعي عبر Next.js وFirebase والنشر على Vercel.',
-    outcomeEn: 'Live online storefront at https://wanasbrand.vercel.app.',
-    outcomeAr: 'متجر إلكتروني منشور ومتاح حالياً عبر الرابط العام.',
+    outcomeEn: 'A working practice template with sample data. No public link is shown here.',
+    outcomeAr: 'قالب تدريبي يعمل ببيانات تجريبية. لا يُعرض هنا رابط عام.',
     technologies: ['Next.js', 'Firebase', 'Vercel', 'AI-Directed'],
     fullOverviewEn: [
-      'WANASBRAND: an online storefront for handcrafted fashion, built by directing AI tools (Next.js, Firebase, Vercel).',
-      'The store is live at https://wanasbrand.vercel.app.',
+      'WANASBRAND: a practice online store template, built by directing AI tools (Next.js, Firebase, Vercel) and then reviewed and fixed by me.',
+      'It uses sample data only and has no real products or customers.',
     ],
     fullOverviewAr: [
-      'متجر إلكتروني للأزياء المصنوعة يدوياً بُني بتوجيه أدوات الذكاء الاصطناعي (Next.js وFirebase وVercel).',
-      'المتجر منشور حالياً ومتاح عبر الرابط العام.',
+      'قالب متجر إلكتروني للتدريب بُني بتوجيه أدوات الذكاء الاصطناعي (Next.js وFirebase وVercel) ثم راجعته وأصلحته.',
+      'يستخدم بيانات تجريبية فقط ولا يحتوي منتجات ولا عملاء حقيقيين.',
     ],
   },
 ];
