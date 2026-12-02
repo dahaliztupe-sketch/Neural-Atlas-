@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/xmlns/sitemap/0.9">
   <url>
-    <loc>/</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>/about</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/academic</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/academic</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/projects</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/projects</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/notes</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/notes</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/milestones</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/milestones</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>/connect</loc>
+    <loc>https://neural-atlas-abdalrahman.netlify.app/connect</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
