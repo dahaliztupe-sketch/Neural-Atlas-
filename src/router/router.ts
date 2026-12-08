@@ -8,6 +8,7 @@ export type RouteName =
   | 'note-detail'
   | 'milestones'
   | 'connect'
+  | 'cv'
   | 'admin'
   | 'not-found';
 
@@ -68,6 +69,9 @@ export function matchRoute(rawPath: string): RouteMatch {
   }
   if (pathname === '/connect') {
     return { routeName: 'connect', params: {}, pathname };
+  }
+  if (pathname === '/cv') {
+    return { routeName: 'cv', params: {}, pathname };
   }
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     const subpath = pathname.slice('/admin'.length).replace(/^\//, '');

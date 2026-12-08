@@ -81,6 +81,7 @@ export const Header: React.FC = () => {
     { path: '/projects', label: t('navProjects') },
     { path: '/notes', label: t('navNotes') },
     { path: '/milestones', label: t('navMilestones') },
+    { path: '/cv', label: t('navCv') },
     { path: '/connect', label: t('navConnect') },
   ];
 
@@ -99,7 +100,7 @@ export const Header: React.FC = () => {
         {t('skipToContent')}
       </a>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8 lg:gap-4">
         {/* Zone 1: Geometric Brand Emblem + Wordmark */}
         <a
           href="/"
@@ -115,7 +116,7 @@ export const Header: React.FC = () => {
 
         {/* Primary Navigation Links */}
         <nav
-          className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-[var(--color-text-muted)]"
+          className="hidden lg:flex items-center gap-2 xl:gap-5 text-sm font-medium text-[var(--color-text-muted)]"
           aria-label={t('mainNavAria')}
         >
           {navItems.map((item) => {

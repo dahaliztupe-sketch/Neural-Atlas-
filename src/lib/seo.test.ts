@@ -157,6 +157,23 @@ test('resolveBaseSiteUrl and sitemap/robots generators operate safely with and w
   assert.ok(robots.includes('Sitemap: https://prod.example.com/sitemap.xml'));
 });
 
+test('sitemap lists the CV page and every public project page', () => {
+  const xml = generateSitemapXml('https://prod.example.com');
+  assert.ok(xml.includes('<loc>https://prod.example.com/cv</loc>'));
+  for (const id of [
+    'neural-atlas',
+    'wanasbrand',
+    'kalmeron-two',
+    'cpp-problem-solving',
+    'jarvis-ai-assistant',
+  ]) {
+    assert.ok(
+      xml.includes(`<loc>https://prod.example.com/projects/${id}</loc>`),
+      `sitemap is missing /projects/${id}`
+    );
+  }
+});
+
 test('resolveRobotsMetaContent marks admin, not-found, and draft previews as noindex, nofollow', () => {
   assert.equal(resolveRobotsMetaContent('admin'), 'noindex, nofollow');
   assert.equal(resolveRobotsMetaContent('not-found'), 'noindex, nofollow');

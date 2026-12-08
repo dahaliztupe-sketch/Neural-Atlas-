@@ -5,6 +5,7 @@ import { ProjectRecord } from '../types';
 import { CACHE_KEYS } from '../services/cacheService';
 import { useCachedResource } from '../hooks/useCachedResource';
 import { OptimizedImage } from '../components/OptimizedImage';
+import { resolveProjectLinks } from '../data/projectEvidence';
 import {
   DataQueryResult,
   SingleDataQueryResult,
@@ -111,11 +112,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
     const description = isRtl
       ? project.seoDescriptionAr || project.summaryAr || project.descriptionAr
       : project.seoDescriptionEn || project.summaryEn || project.descriptionEn;
+    const { repoUrl: resolvedRepoUrl } = resolveProjectLinks(project);
     setSeoOverride({
       title,
       description,
       itemName: isRtl ? project.titleAr : project.titleEn,
-      codeRepository: project.repoUrl && isValidUrl(project.repoUrl) ? project.repoUrl : undefined,
+      codeRepository:
+        resolvedRepoUrl && isValidUrl(resolvedRepoUrl) ? resolvedRepoUrl : undefined,
       publishedAt: project.publishedAt,
       updatedAt: project.updatedAt,
       keywords: project.technologies,
@@ -202,8 +205,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
   const publishedDate = formatLocalizedDate(project.publishedAt, language);
   const updatedDate = formatLocalizedDate(project.updatedAt, language);
 
-  const hasRepoLink = Boolean(project.repoUrl && isValidUrl(project.repoUrl));
-  const hasLiveLink = Boolean(project.url && isValidUrl(project.url));
+  const { evidence, repoUrl, liveUrl } = resolveProjectLinks(project);
+  const evidenceImages = evidence?.images ?? [];
+  const hasRepoLink = Boolean(repoUrl && isValidUrl(repoUrl));
+  const hasLiveLink = Boolean(liveUrl && isValidUrl(liveUrl));
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10">
@@ -353,6 +358,33 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
           )}
         </section>
 
+        {/* 1b. Evidence: real captures of the running project */}
+        {evidenceImages.length > 0 && (
+          <section className="pt-8 border-t border-[var(--color-border-subtle)] space-y-4">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--color-secondary)]">
+              {t('projectEvidenceHeading')}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {evidenceImages.map((image) => (
+                <figure key={image.src} className="space-y-2">
+                  <OptimizedImage
+                    src={image.src}
+                    alt={isRtl ? image.altAr || image.altEn : image.altEn || image.altAr}
+                    fallbackTitle={isRtl ? project.titleAr : project.titleEn}
+                    aspectRatio="16/9"
+                    enableLightbox
+                  />
+                  {(isRtl ? image.captionAr || image.captionEn : image.captionEn || image.captionAr) && (
+                    <figcaption className="text-[11px] font-mono text-[var(--color-text-subtle)]">
+                      {isRtl ? image.captionAr || image.captionEn : image.captionEn || image.captionAr}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* 2. What I Explored */}
         {hasExploredSection && (
           <section className="pt-8 border-t border-[var(--color-border-subtle)] space-y-6">
@@ -427,7 +459,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
           <div className="flex flex-wrap items-center gap-4">
             {hasRepoLink && (
               <a
-                href={project.repoUrl}
+                href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 min-h-[44px] py-2 text-[var(--color-secondary)] hover:underline"
@@ -438,12 +470,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
             )}
             {hasLiveLink ? (
               <a
-                href={project.url}
+                href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 min-h-[44px] py-2 text-[var(--color-primary)] hover:underline"
               >
-                <span>{project.url}</span>
+                <span>
+                  {t('projectLiveLabel')}: {liveUrl}
+                </span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             ) : (
