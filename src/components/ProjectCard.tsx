@@ -2,7 +2,8 @@ import React from 'react';
 import { ProjectItem } from '../types';
 import { useApp } from '../context/AppContext';
 import { isValidUrl } from '../services/contentRepository';
-import { localizeProjectTech } from '../lib/validation';
+import { isRenderableImageSrc, localizeProjectTech } from '../lib/validation';
+import { getProjectEvidence, resolveProjectLinks } from '../data/projectEvidence';
 import { OptimizedImage } from './OptimizedImage';
 import { ArrowRight, ArrowLeft, Terminal, ExternalLink } from 'lucide-react';
 
@@ -22,10 +23,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
     }
   };
 
-  const hasCoverImage = Boolean(project.coverImageUrl && isValidUrl(project.coverImageUrl));
-  const coverAlt = isRtl
-    ? project.coverImageAltAr || project.coverImageAltEn || ''
-    : project.coverImageAltEn || project.coverImageAltAr || '';
+  const evidenceCover = getProjectEvidence(project.id)?.images[0];
+  const coverSrc =
+    project.coverImageUrl && isRenderableImageSrc(project.coverImageUrl)
+      ? project.coverImageUrl
+      : evidenceCover?.src;
+  const hasCoverImage = isRenderableImageSrc(coverSrc);
+  const coverAlt =
+    evidenceCover && coverSrc === evidenceCover.src
+      ? isRtl
+        ? evidenceCover.altAr || evidenceCover.altEn
+        : evidenceCover.altEn || evidenceCover.altAr
+      : isRtl
+      ? project.coverImageAltAr || project.coverImageAltEn || ''
+      : project.coverImageAltEn || project.coverImageAltAr || '';
 
   return (
     <article className="group relative na-mineral-card na-mineral-card-interactive p-6 rounded-2xl flex flex-col justify-between">
@@ -33,7 +44,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
         {hasCoverImage && (
           <div className="mb-4">
             <OptimizedImage
-              src={project.coverImageUrl}
+              src={coverSrc}
               alt={coverAlt}
               fallbackTitle={isRtl ? project.titleAr : project.titleEn}
               aspectRatio="16/9"
@@ -102,11 +113,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
         </button>
 
         {(() => {
+          const { repoUrl: cardRepoUrl, liveUrl: cardLiveUrl } = resolveProjectLinks(project);
           const externalHref =
-            project.url && isValidUrl(project.url)
-              ? project.url
-              : project.repoUrl && isValidUrl(project.repoUrl)
-              ? project.repoUrl
+            cardLiveUrl && isValidUrl(cardLiveUrl)
+              ? cardLiveUrl
+              : cardRepoUrl && isValidUrl(cardRepoUrl)
+              ? cardRepoUrl
               : null;
           return externalHref ? (
             <a

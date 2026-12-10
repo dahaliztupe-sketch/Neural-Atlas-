@@ -270,6 +270,7 @@ export const PUBLIC_STATIC_SITEMAP_ROUTES: ReadonlyArray<{
   { path: '/notes', changefreq: 'weekly', priority: '0.8' },
   { path: '/milestones', changefreq: 'monthly', priority: '0.7' },
   { path: '/connect', changefreq: 'monthly', priority: '0.7' },
+  { path: '/cv', changefreq: 'monthly', priority: '0.8' },
 ];
 
 export function generateSitemapXml(siteUrl?: string | null): string {

@@ -86,6 +86,17 @@ export const Footer: React.FC = () => {
           </a>
           <span aria-hidden="true">·</span>
           <a
+            href="/cv"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/cv');
+            }}
+            className="inline-flex items-center min-h-[44px] px-1 hover:text-[var(--color-text)] transition-colors"
+          >
+            {t('navCv')}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
             href="/admin"
             onClick={(e) => {
               e.preventDefault();

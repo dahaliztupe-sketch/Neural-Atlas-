@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Maximize2, X, Layers } from 'lucide-react';
-import { isValidUrl } from '../services/contentRepository';
+import { isRenderableImageSrc } from '../lib/validation';
 import { useApp } from '../context/AppContext';
 
 export type ImageAspectRatio = '16/9' | '4/3' | '1/1' | '21/9';
@@ -34,7 +34,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   imgClassName = '',
 }) => {
   const { t } = useApp();
-  const validSrc = Boolean(src && isValidUrl(src));
+  const validSrc = isRenderableImageSrc(src);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
     validSrc ? 'loading' : 'error'
   );

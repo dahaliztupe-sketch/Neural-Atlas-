@@ -81,6 +81,17 @@ export function isValidUrl(url: string): boolean {
   }
 }
 
+/**
+ * Accepts absolute http(s) URLs and same-origin root-relative paths
+ * (e.g. '/projects/capture.webp'), which the build serves from /public.
+ */
+export function isRenderableImageSrc(src?: string): boolean {
+  if (!src || typeof src !== 'string') return false;
+  const trimmed = src.trim();
+  if (trimmed.startsWith('/')) return !trimmed.startsWith('//');
+  return isValidUrl(trimmed);
+}
+
 export function isValidOptionalUrl(url?: string): boolean {
   if (!url || !url.trim()) return true;
   return isValidUrl(url.trim());

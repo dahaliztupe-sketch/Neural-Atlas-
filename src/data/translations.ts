@@ -10,6 +10,7 @@ export const TRANSLATIONS = {
     navNotes: 'Learning Notes',
     navMilestones: 'Milestones',
     navConnect: 'Connect',
+    navCv: 'CV',
     universityShort: 'Al-Azhar University',
     
     // Accessibility
@@ -340,6 +341,10 @@ export const TRANSLATIONS = {
     projectExploredHeading: 'What I Explored',
     projectLearningOutcomesHeading: 'Learning Outcomes',
     projectLinksHeading: 'Links & Availability',
+    projectLiveLabel: 'Live site',
+    projectEvidenceHeading: 'Screens of the running project',
+    cvBackLabel: 'Back to About',
+    cvSummaryHeading: 'Summary',
     projectPublishedDateLabel: 'Published',
     projectUpdatedDateLabel: 'Updated',
 
@@ -527,6 +532,7 @@ export const TRANSLATIONS = {
     navNotes: 'مذكرات التعلّم',
     navMilestones: 'محطات المسيرة',
     navConnect: 'تواصل معي',
+    navCv: 'السيرة الذاتية',
     universityShort: 'جامعة الأزهر',
     
     // Accessibility
@@ -857,6 +863,10 @@ export const TRANSLATIONS = {
     projectExploredHeading: 'ما استكشفته',
     projectLearningOutcomesHeading: 'مخرجات التعلّم',
     projectLinksHeading: 'الروابط والتوافر',
+    projectLiveLabel: 'الموقع المباشر',
+    projectEvidenceHeading: 'لقطات من المشروع أثناء التشغيل',
+    cvBackLabel: 'رجوع إلى نبذة عني',
+    cvSummaryHeading: 'نبذة',
     projectPublishedDateLabel: 'تاريخ النشر',
     projectUpdatedDateLabel: 'آخر تحديث',
 

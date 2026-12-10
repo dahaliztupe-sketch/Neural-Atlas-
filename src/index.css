@@ -463,3 +463,68 @@ html.light .na-shimmer {
   }
 }
 
+
+/* Print: the CV should come out on white paper, without the site chrome,
+   the fixed atmospheric backdrop or the dark theme. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  header.sticky,
+  footer.w-full,
+  .na-print-hide,
+  canvas,
+  .fixed.inset-0 {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .na-cv,
+  .na-cv * {
+    visibility: visible !important;
+    color: #000 !important;
+    border-color: #d4d4d4 !important;
+  }
+
+  .na-cv {
+    position: absolute !important;
+    top: 0 !important;
+    inset-inline-start: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    zoom: 0.9;
+  }
+
+  .na-cv > * + * {
+    margin-top: 0.6rem !important;
+  }
+
+  .na-cv li,
+  .na-cv p {
+    line-height: 1.35 !important;
+  }
+
+  .na-cv a {
+    text-decoration: none !important;
+  }
+
+  .na-cv section {
+    break-inside: auto;
+  }
+
+  .na-cv > section:first-of-type {
+    break-inside: avoid;
+  }
+}

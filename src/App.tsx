@@ -36,6 +36,7 @@ const MilestonesPage = lazy(() =>
 const ConnectPage = lazy(() =>
   import('./pages/ConnectPage').then((m) => ({ default: m.ConnectPage }))
 );
+const CvPage = lazy(() => import('./pages/CvPage').then((m) => ({ default: m.CvPage })));
 const AdminDashboard = lazy(() =>
   import('./pages/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
 );
@@ -77,6 +78,8 @@ const AppContent: React.FC = () => {
         return <MilestonesPage />;
       case 'connect':
         return <ConnectPage />;
+      case 'cv':
+        return <CvPage />;
       case 'admin':
         return <AdminDashboard />;
       case 'not-found':
