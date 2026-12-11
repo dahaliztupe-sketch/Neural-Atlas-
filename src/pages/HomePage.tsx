@@ -283,8 +283,6 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 space-y-6 text-start py-2 pointer-events-auto">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--color-secondary)]">
               <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{isRtl ? publicProfile.titleAr : publicProfile.titleEn}</span>
-              <span aria-hidden="true" className="text-[var(--color-text-subtle)]">·</span>
               <span className="text-[var(--color-text-muted)]">
                 {isRtl ? publicProfile.facultyAr : publicProfile.facultyEn}
               </span>
@@ -295,7 +293,9 @@ export const HomePage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-[-0.03em] text-[var(--color-text)] leading-[1.1] text-balance">
               {t('heroHeadlineLead')}
               <br />
-              <span className="text-[var(--color-primary)]">{t('heroHeadlineAccent')}</span>
+              <span className="text-[var(--color-primary)] text-[1.45rem] sm:text-[1.8rem] lg:text-[2rem] leading-snug block mt-2">
+                {t('heroHeadlineAccent')}
+              </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed max-w-xl">

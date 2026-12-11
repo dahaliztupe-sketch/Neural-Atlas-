@@ -75,19 +75,19 @@ test('academic program contains owner-provided Al-Azhar context and Semester 1 a
   assert.ok(ACADEMIC_PROGRAM.verificationDisclaimerAr.includes('مُدخلة من قِبل صاحب الموقع'));
 });
 
-test('projects expose 4 main showcase entries plus 1 archive entry (only projects with real evidence)', () => {
-  assert.equal(PROJECTS.length, 5, 'Must have 4 main showcase entries + 1 archive entry');
+test('projects expose 5 main showcase entries plus 1 archive entry (only projects with real evidence)', () => {
+  assert.equal(PROJECTS.length, 6, 'Must have 5 main showcase entries + 1 archive entry');
 
   const publicProjects = PROJECTS.filter((p) => p.visibility === 'public');
   const showcaseProjects = PROJECTS.filter((p) => p.archiveGroup === 'showcase');
   const archiveProjects = PROJECTS.filter((p) => p.archiveGroup === 'experiments_discontinued');
-  assert.equal(publicProjects.length, 5);
-  assert.equal(showcaseProjects.length, 4);
+  assert.equal(publicProjects.length, 6);
+  assert.equal(showcaseProjects.length, 5);
   assert.equal(archiveProjects.length, 1);
 
   assert.deepEqual(
     showcaseProjects.map((p) => p.id),
-    ['neural-atlas', 'jarvis-ai-assistant', 'cpp-problem-solving', 'wanasbrand']
+    ['neural-atlas', 'jarvis-ai-assistant', 'cpp-problem-solving', 'farqhunt', 'wanasbrand']
   );
 
   const jarvis = PROJECTS.find((p) => p.id === 'jarvis-ai-assistant');
@@ -122,7 +122,11 @@ test('projects expose 4 main showcase entries plus 1 archive entry (only project
   assert.equal(wanasbrand.featuredOnHome, true);
   assert.equal(wanasbrand.statusType, 'practicing');
   assert.equal(wanasbrand.statusEn, 'Learning & Practicing');
-  assert.equal(wanasbrand.url, undefined, 'WANASBRAND shows no public link');
+  assert.equal(
+    wanasbrand.url,
+    'https://wanasbrand.vercel.app',
+    'WANASBRAND shows the live demo; the copy must still say it takes no real orders'
+  );
 
   for (const slug of ['sanad', 'ruwadverse', 'smartlifeai', 'local-ai-agent']) {
     assert.equal(PROJECTS.some((p) => p.id === slug), false, `${slug} has no repo evidence and is removed`);
@@ -143,7 +147,7 @@ test('milestones list contains the 6 factual timeline records without fabricated
 });
 
 test('skills catalog, 9 knowledge categories, and 8 learning notes obey quality, schema bounds, and author honesty', () => {
-  assert.equal(SKILLS_CATALOG.filter((s) => s.domain === 'programming').length, 4);
+  assert.equal(SKILLS_CATALOG.filter((s) => s.domain === 'programming').length, 5);
   assert.equal(SKILLS_CATALOG.filter((s) => s.domain === 'technical_interest').length, 5);
   assert.equal(
     SKILLS_CATALOG.some((s) => JSON.stringify(s).includes('%')),
@@ -289,7 +293,7 @@ test('social links contain verified GitHub and LinkedIn and CONTACT_EMAIL matche
 
   const linkedin = SOCIAL_LINKS.find((s) => s.platform === 'LinkedIn');
   assert.ok(linkedin);
-  assert.equal(linkedin.url, 'https://www.linkedin.com/in/abdalrahman-mostafa-/');
+  assert.equal(linkedin.url, 'https://www.linkedin.com/in/abdalrahmanmostafa/');
 
   const email = SOCIAL_LINKS.find((s) => s.platform.toLowerCase().includes('email'));
   assert.equal(email, undefined, 'Must not place email inside SOCIAL_LINKS');
