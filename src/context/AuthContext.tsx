@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { User, onAuthStateChanged, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
-import { auth, googleProvider } from '../lib/firebase';
+import type { User } from 'firebase/auth';
+import { loadFirebaseAuth } from '../lib/firebase';
 import { isConfiguredOwner, isPlaceholderEmailConfigured, OWNER_EMAIL_ALLOWLIST } from '../lib/adminConfig';
 
 interface AuthContextType {
@@ -23,34 +23,44 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!auth || !auth.onAuthStateChanged) {
-      setLoading(false);
-      return;
-    }
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
 
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (currentUser) => {
-        setUser(currentUser);
+    // The auth SDK is fetched only when something needs it.
+    void loadFirebaseAuth().then((sdk) => {
+      if (cancelled) return;
+      if (!sdk) {
         setLoading(false);
-      },
-      (err) => {
-        console.error('Auth state change error:', err);
-        setError(err.message);
-        setLoading(false);
+        return;
       }
-    );
+      unsubscribe = sdk.onAuthStateChanged(
+        sdk.auth,
+        (currentUser) => {
+          setUser(currentUser);
+          setLoading(false);
+        },
+        (err: { message: string }) => {
+          console.error('Auth state change error:', err);
+          setError(err.message);
+          setLoading(false);
+        }
+      );
+    });
 
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   const signInWithGoogle = async () => {
     setError(null);
     try {
-      if (!auth || !auth.app) {
+      const sdk = await loadFirebaseAuth();
+      if (!sdk || !sdk.auth || !sdk.auth.app) {
         throw new Error('Firebase Authentication is not configured or unavailable.');
       }
-      await signInWithPopup(auth, googleProvider);
+      await sdk.signInWithPopup(sdk.auth, sdk.googleProvider);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error('Google Sign-In failed:', err);
@@ -62,8 +72,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const signOut = async () => {
     setError(null);
     try {
-      if (auth && auth.app) {
-        await fbSignOut(auth);
+      const sdk = await loadFirebaseAuth();
+      if (sdk && sdk.auth && sdk.auth.app) {
+        await sdk.signOut(sdk.auth);
       }
       setUser(null);
     } catch (err: unknown) {

@@ -1,12 +1,10 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore, Firestore, doc, getDoc } from 'firebase/firestore/lite';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 export { firebaseConfig };
 
 let appInstance: FirebaseApp;
-let authInstance: Auth;
 let dbInstance: Firestore;
 
 try {
@@ -16,19 +14,15 @@ try {
   // transactions or long-polling transport, and nothing in this app uses them,
   // so the public read path ships about 105 KB less JavaScript (gzipped).
   dbInstance = databaseId ? getFirestore(appInstance, databaseId) : getFirestore(appInstance);
-  authInstance = getAuth(appInstance);
 } catch (err) {
   console.warn('Firebase initialization notice:', err);
   // Fallback mocks if needed in isolated non-browser test runs
   appInstance = {} as FirebaseApp;
-  authInstance = {} as Auth;
   dbInstance = {} as Firestore;
 }
 
 export const app = appInstance;
-export const auth = authInstance;
 export const db = dbInstance;
-export const googleProvider = new GoogleAuthProvider();
 
 export enum OperationType {
   CREATE = 'create',
@@ -68,23 +62,13 @@ export function extractFirebaseErrorCode(error: unknown): string | undefined {
 }
 
 export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
-  const currentUser = auth?.currentUser;
   const rawMessage = error instanceof Error ? error.message : String(error);
   const rawCode = extractFirebaseErrorCode(error);
   const errInfo: FirestoreErrorInfo = {
     error: rawMessage,
     ...(rawCode ? { code: rawCode } : {}),
-    authInfo: {
-      userId: currentUser?.uid,
-      email: currentUser?.email,
-      emailVerified: currentUser?.emailVerified,
-      isAnonymous: currentUser?.isAnonymous,
-      tenantId: currentUser?.tenantId,
-      providerInfo: currentUser?.providerData?.map((p) => ({
-        providerId: p.providerId,
-        email: p.email,
-      })) || [],
-    },
+    // Auth is loaded lazily, so the error payload carries no user details.
+    authInfo: {},
     operationType,
     path,
   };
@@ -120,4 +104,24 @@ if (typeof window !== 'undefined') {
   window.setTimeout(() => {
     void testConnection();
   }, 0);
+}
+
+/**
+ * Firebase Auth is only needed behind the admin sign-in, so it is fetched on
+ * demand instead of shipping in the first load.
+ */
+export async function loadFirebaseAuth() {
+  try {
+    const sdk = await import('firebase/auth');
+    return {
+      auth: sdk.getAuth(appInstance),
+      googleProvider: new sdk.GoogleAuthProvider(),
+      onAuthStateChanged: sdk.onAuthStateChanged,
+      signInWithPopup: sdk.signInWithPopup,
+      signOut: sdk.signOut,
+    };
+  } catch (err) {
+    console.warn('Firebase Auth is unavailable:', err);
+    return null;
+  }
 }

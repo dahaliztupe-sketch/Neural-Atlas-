@@ -187,11 +187,6 @@ export default defineConfig(({ mode }) => {
                 priority: 24,
               },
               {
-                name: 'vendor-firebase',
-                test: /[\\/]node_modules[\\/]firebase[\\/]/,
-                priority: 22,
-              },
-              {
                 name: 'vendor-three',
                 test: /[\\/]node_modules[\\/](three|@react-three)[\\/]/,
                 priority: 20,
