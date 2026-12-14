@@ -3,7 +3,11 @@ import { useApp } from '../context/AppContext';
 import { ProjectItem, ProjectRecord } from '../types';
 import { CACHE_KEYS } from '../services/cacheService';
 import { useCachedResource } from '../hooks/useCachedResource';
-import { DataQueryResult, getPublishedProjectsResult } from '../services/contentRepository';
+import {
+  DataQueryResult,
+  getPublishedProjectsResult,
+  getLocalPublicProjectsBaseline,
+} from '../services/contentRepository';
 import { filterProjectsByQuery, localizeProjectTech, ProjectListFilter } from '../lib/validation';
 import { ProjectCard } from '../components/ProjectCard';
 import { EmptyState } from '../components/EmptyState';
@@ -31,8 +35,13 @@ export const ProjectsPage: React.FC = () => {
 
   const errorCode = queryResult?.status === 'error' ? queryResult.errorCode || 'query_error' : null;
   const allProjects = useMemo<ProjectItem[]>(() => {
-    if (!queryResult || queryResult.status === 'error') return [];
-    return queryResult.items.map((p) => ({
+    // Show the shipped portfolio immediately; the CMS records replace it when they
+    // arrive. Without this the page is blank on a slow or offline first visit.
+    const sourceItems =
+      queryResult && queryResult.status !== 'error'
+        ? queryResult.items
+        : getLocalPublicProjectsBaseline();
+    return sourceItems.map((p) => ({
       id: p.slug || p.id,
       titleEn: p.titleEn,
       titleAr: p.titleAr,
@@ -245,12 +254,12 @@ export const ProjectsPage: React.FC = () => {
       )}
 
       <div aria-live="polite">
-        {loading ? (
+        {loading && allProjects.length === 0 ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-3 text-xs font-mono text-[var(--color-text-muted)]" role="status">
             <RefreshCw className="w-6 h-6 text-[var(--color-primary)] animate-spin" aria-hidden="true" />
             <span>{t('projectsLoading')}</span>
           </div>
-        ) : errorCode ? (
+        ) : errorCode && allProjects.length === 0 ? (
           <div className="p-6 rounded-2xl border border-red-500/30 bg-red-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-red-400 font-semibold text-sm">
