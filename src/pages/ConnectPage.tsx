@@ -9,8 +9,6 @@ import {
 import { formatFirestoreUserError } from '../lib/validation';
 import { getClientContactEmail } from '../lib/contactConfig';
 import {
-  Github,
-  Linkedin,
   ExternalLink,
   Mail,
   MessageSquare,
@@ -19,6 +17,7 @@ import {
   AlertCircle,
   Loader2,
 } from 'lucide-react';
+import { GithubMark, LinkedinMark } from '../components/icons/BrandMarks';
 
 const COOLDOWN_MS = 30000;
 
@@ -133,9 +132,9 @@ export const ConnectPage: React.FC = () => {
               <div className="flex items-center justify-between mb-4">
                 <div className="p-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-primary)] group-hover:text-[var(--color-secondary)] transition-colors">
                   {link.platform === 'GitHub' ? (
-                    <Github className="w-5 h-5" aria-hidden="true" />
+                    <GithubMark className="w-5 h-5" />
                   ) : (
-                    <Linkedin className="w-5 h-5" aria-hidden="true" />
+                    <LinkedinMark className="w-5 h-5" />
                   )}
                 </div>
                 <ExternalLink className="w-4 h-4 text-[var(--color-text-subtle)] group-hover:text-[var(--color-primary)] transition-colors" aria-hidden="true" />

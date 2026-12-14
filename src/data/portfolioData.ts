@@ -9,7 +9,7 @@ import {
   SkillItem,
   KnowledgeCategoryItem,
   LearningNoteRecord,
-} from '../types';
+} from '../types/index';
 
 export const OWNER_INFO = {
   nameEn: 'Abdalrahman Mostafa',

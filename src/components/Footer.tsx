@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { isValidUrl } from '../services/contentRepository';
-import { Github, Linkedin } from 'lucide-react';
+import { GithubMark, LinkedinMark } from './icons/BrandMarks';
 import { PWAInstallButton } from './PWAInstallButton';
 import { BrandLogo } from './BrandLogo';
 
@@ -123,9 +123,9 @@ export const Footer: React.FC = () => {
               title={isRtl ? link.labelAr : link.labelEn}
             >
               {link.platform === 'GitHub' ? (
-                <Github className="w-4 h-4" aria-hidden="true" />
+                <GithubMark className="w-4 h-4" />
               ) : (
-                <Linkedin className="w-4 h-4" aria-hidden="true" />
+                <LinkedinMark className="w-4 h-4" />
               )}
             </a>
           ))}
