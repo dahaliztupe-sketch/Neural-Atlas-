@@ -1252,9 +1252,9 @@ export const PROJECTS: ProjectItem[] = [
     archiveGroup: 'showcase',
     featuredOnHome: true,
     descriptionEn:
-      'WANASBRAND is my attempt at building an online store template in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio and was AI-assisted, then I fixed and improved it. I learned how a full store works and how to review code I did not write myself. It has no real products or customers, so it is a practice template and not a running business.',
+      'WANASBRAND is an online store template in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio and was AI-assisted, then I fixed and improved it. It is the example I show when someone asks me to build them a store, and I learn from it how a full store works. It has no real products or customers of its own.',
     descriptionAr:
-      'واناس براند تجربتي في بناء متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio وبأدوات ذكاء اصطناعي، ثم أصلحته وحسنته. تعلمت منه كيف يعمل متجر كامل وكيف أراجع كودًا لم أكتبه بنفسي. لا يحتوي منتجات ولا عملاء حقيقيين، فهو قالب للتدريب وليس مشروعاً تجارياً قائماً.',
+      'واناس براند قالب متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio وبأدوات ذكاء اصطناعي، ثم أصلحته وحسنته. صار المثال الذي أعرضه عندما يطلب مني أحد بناء متجر له، وأتعلم منه كيف يعمل متجر كامل. لا يحتوي منتجات ولا عملاء حقيقيين خاصين به.',
     roleEn: 'AI-Directed Storefront Builder & Product Owner',
     roleAr: 'توجيه البناء بأدوات الذكاء الاصطناعي وإدارة المتجر',
     problemEn:
@@ -1276,6 +1276,92 @@ export const PROJECTS: ProjectItem[] = [
     fullOverviewAr: [
       'قالب متجر إلكتروني للتدريب بُني بتوجيه أدوات الذكاء الاصطناعي (Next.js وFirebase وVercel) ثم راجعته وأصلحته.',
       'يستخدم بيانات تجريبية فقط ولا يحتوي منتجات ولا عملاء حقيقيين.',
+    ],
+  },
+  {
+    id: 'death-valley-os',
+    titleEn: 'Death Valley OS (Valley of Death)',
+    titleAr: 'وادي الموت (Death Valley OS)',
+    statusEn: 'Source Only · Not Published',
+    statusAr: 'الكود فقط · لم تُنشر بعد',
+    statusType: 'in_development',
+    visibility: 'public',
+    archiveGroup: 'showcase',
+    featuredOnHome: false,
+    repoUrl: 'https://github.com/dahaliztupe-sketch/death',
+    descriptionEn:
+      'Death Valley OS is an Arabic startup-survival game for Android, written in Kotlin with Jetpack Compose: sixty in-game months across four chapters, played through helpdesk shifts alongside company finance, team promises, product sprints and quarterly boardrooms. It runs offline and keeps its saves on the phone. For now it is source only: no build or APK is published, and it has not been tried on a real phone yet.',
+    descriptionAr:
+      'وادي الموت لعبة محاكاة عربية لريادة الأعمال على أندرويد، مكتوبة بلغة Kotlin وواجهة Jetpack Compose: ستون شهراً داخل اللعبة في أربعة فصول، تُلعب عبر ورديات دعم فني مع مالية الشركة ووعود الفريق ودورات تطوير المنتج ومجالس إدارية ربع سنوية. تعمل بلا إنترنت وتحفظ على الهاتف. وهي الآن كود فقط: لا نسخة منشورة ولا ملف APK، ولم تُجرَّب على هاتف فعلي بعد.',
+    roleEn: 'Game design, story and rules by me; code written with AI tools under my direction',
+    roleAr: 'تصميم اللعبة والقصة والقواعد مني، والكود مكتوب بأدوات ذكاء اصطناعي بتوجيهي',
+    problemEn:
+      'I wanted to know whether a serious Arabic game could carry a real economic simulation: pressure, bankruptcy, burnout, and decisions the founder writes in his own words.',
+    problemAr:
+      'أردت أن أعرف هل يمكن للعبة عربية جادة أن تحمل محاكاة اقتصادية حقيقية: الضغط والإفلاس والإرهاق، وقرارات يكتبها المؤسس بكلماته.',
+    approachEn:
+      'Sixty months across four chapters, in Arabic and right to left, with the office floor drawn in Compose. The app asks for no internet permission, keeps its saves on the device, and its unit tests run on the JVM with Robolectric.',
+    approachAr:
+      'ستون شهراً في أربعة فصول، بالعربية ومن اليمين إلى اليسار، مع مكتب مرسوم بـ Compose. التطبيق لا يطلب إذن إنترنت، ويحفظ على الجهاز، واختباراته تعمل على JVM بـ Robolectric.',
+    outcomeEn:
+      'The Android project builds and its unit tests pass. There is no published build, no APK, and no Google Play listing yet.',
+    outcomeAr:
+      'مشروع أندرويد يُبنى وتنجح اختباراته. لا توجد نسخة منشورة ولا ملف APK ولا صفحة على Google Play بعد.',
+    technologies: ['Kotlin', 'Jetpack Compose'],
+    fullOverviewEn: [
+      'An Android game in Kotlin and Jetpack Compose, with the office floor drawn in 2D inside Compose.',
+      'Offline by design: saves stay on the phone and the app asks for no internet permission.',
+      'Arabic first and right to left, with the story and the rules written in Modern Standard Arabic.',
+    ],
+    fullOverviewAr: [
+      'لعبة أندرويد بـ Kotlin وJetpack Compose، ومكتبها مرسوم ثنائي الأبعاد داخل Compose.',
+      'مبنية لتعمل بلا إنترنت: الحفظ على الهاتف، والتطبيق لا يطلب إذن إنترنت.',
+      'عربية أولاً ومن اليمين إلى اليسار، والقصة والقواعد مكتوبة بالفصحى.',
+    ],
+  },
+  {
+    id: 'free-work',
+    titleEn: 'Free Work (فري وورك)',
+    titleAr: 'فري وورك (Free Work)',
+    statusEn: 'Built · Not Yet Tried With Real Workers',
+    statusAr: 'مبني · لم يُجرَّب بعد مع عمال حقيقيين',
+    statusType: 'in_development',
+    visibility: 'public',
+    archiveGroup: 'showcase',
+    featuredOnHome: false,
+    url: 'https://free-work-demo-7k2.web.app',
+    coverImageUrl: 'https://neural-atlas-abdalrahman.netlify.app/projects/free-work-demo.webp',
+    coverImageAltEn:
+      'Free Work demo sign-in screen in Arabic, with a banner saying it is a demo built on made-up data',
+    coverImageAltAr: 'شاشة دخول النسخة التجريبية من فري وورك بالعربية، مع تنبيه أنها نسخة ببيانات وهمية',
+    descriptionEn:
+      'Free Work is an Arabic tool for a contractor\'s daily work: publishing the places available tomorrow, letting workers apply or withdraw, and keeping each site\'s attendance and shift record, including what each worker worked and what he received. It has separate accounts for the contractor, the assistant, the supervisors and the admin, and it prints a monthly page for each site. I built it for a contractor I work with, but it has not been used with real workers yet. The link opens a demo with made-up data.',
+    descriptionAr:
+      'فري وورك أداة عربية لعمل المقاول اليومي: نشر الأماكن المتاحة للغد، وتقديم العمال أو انسحابهم، وحفظ حضور كل موقع ووردياته، وما عمله كل عامل وما استلمه. فيها حسابات منفصلة للمقاول والمساعد والمشرفين والإدارة، وتطبع صفحة شهرية لكل موقع. بنيتها لمقاول أعمل معه، لكنها لم تُستخدم بعد مع عمال حقيقيين. الرابط يفتح نسخة تجريبية ببيانات وهمية.',
+    roleEn: 'Workflow and rules designed with the contractor; code written with AI tools under my direction',
+    roleAr: 'سير العمل والقواعد بالاتفاق مع المقاول، والكود مكتوب بأدوات ذكاء اصطناعي بتوجيهي',
+    problemEn:
+      'The contractor ran his day from a WhatsApp group and a notebook: who is coming tomorrow, who did not show, who was paid, and who is still owed. I wanted that in one place, in Arabic, with a record that does not get lost.',
+    problemAr:
+      'كان المقاول يدير يومه من مجموعة واتساب ودفتر: من سيأتي غداً، ومن لم يحضر، ومن قُبض له، ومن بقي له حق. أردت أن يكون ذلك في مكان واحد، بالعربية، بسجل لا يضيع.',
+    approachEn:
+      'Roles for contractor, assistant, supervisor and admin, each with its own screens. Staff sign in with a phone number and an invite code instead of Google, and workers sign in with a worker number and a code. Each site and each day keeps its own record, amounts left over carry to the next day, and every site can print a monthly page.',
+    approachAr:
+      'أدوار للمقاول والمساعد والمشرف والإدارة، ولكل دور شاشاته. الموظفون يدخلون برقم هاتف وكود دعوة بدلاً من Google، والعمال يدخلون برقم عامل وكود. لكل موقع ولكل يوم سجله الخاص، والمبالغ المتبقية تُرحَّل لليوم التالي، ولكل موقع صفحة شهرية للطباعة.',
+    outcomeEn:
+      'Working software with a demo built on made-up data, and an admin panel where staff are invited by phone number. No real worker has used it yet, so I make no claim about how it performs on a real site.',
+    outcomeAr:
+      'برنامج يعمل، مع نسخة تجريبية ببيانات وهمية، ولوحة إدارة تُدعى فيها أرقام الموظفين. لم يستخدمه عامل حقيقي بعد، فلا أزعم شيئاً عن أدائه في موقع فعلي.',
+    technologies: ['Firebase', 'Firestore', 'Firebase Hosting', 'Arabic RTL', 'AI-Directed'],
+    fullOverviewEn: [
+      'Built for a contractor I work with, from the way his day actually runs: tomorrow\'s places, the waitlist, attendance, and what each worker worked and received.',
+      'Arabic only, right to left, and built to work on a cheap phone on a weak connection.',
+      'It has not been piloted with real workers, and the demo link carries made-up names, numbers and records.',
+    ],
+    fullOverviewAr: [
+      'بُنيت لمقاول أعمل معه، من طريقة سير يومه فعلاً: أماكن الغد، وقائمة الانتظار، والحضور، وما عمله كل عامل وما استلمه.',
+      'بالعربية فقط ومن اليمين إلى اليسار، ومبنية لتعمل على هاتف بسيط واتصال ضعيف.',
+      'لم تُجرَّب مع عمال حقيقيين، والنسخة التجريبية تحمل أسماء وأرقاماً وسجلات وهمية.',
     ],
   },
 ];
