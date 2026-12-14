@@ -75,19 +75,19 @@ test('academic program contains owner-provided Al-Azhar context and Semester 1 a
   assert.ok(ACADEMIC_PROGRAM.verificationDisclaimerAr.includes('مُدخلة من قِبل صاحب الموقع'));
 });
 
-test('projects expose 4 main showcase entries plus 1 archive entry (only projects with real evidence)', () => {
-  assert.equal(PROJECTS.length, 5, 'Must have 4 main showcase entries + 1 archive entry');
+test('projects expose 5 main showcase entries and an empty archive (only projects with real evidence)', () => {
+  assert.equal(PROJECTS.length, 5, 'Must have 5 main showcase entries and no archive entry');
 
   const publicProjects = PROJECTS.filter((p) => p.visibility === 'public');
   const showcaseProjects = PROJECTS.filter((p) => p.archiveGroup === 'showcase');
   const archiveProjects = PROJECTS.filter((p) => p.archiveGroup === 'experiments_discontinued');
   assert.equal(publicProjects.length, 5);
-  assert.equal(showcaseProjects.length, 4);
-  assert.equal(archiveProjects.length, 1);
+  assert.equal(showcaseProjects.length, 5);
+  assert.equal(archiveProjects.length, 0);
 
   assert.deepEqual(
     showcaseProjects.map((p) => p.id),
-    ['neural-atlas', 'jarvis-ai-assistant', 'cpp-problem-solving', 'wanasbrand']
+    ['neural-atlas', 'jarvis-ai-assistant', 'cpp-problem-solving', 'kalmeron-two', 'wanasbrand']
   );
 
   const jarvis = PROJECTS.find((p) => p.id === 'jarvis-ai-assistant');
@@ -108,9 +108,9 @@ test('projects expose 4 main showcase entries plus 1 archive entry (only project
   assert.equal(cppProject.repoUrl, undefined, 'Must not invent repo URLs');
 
   const kalmeron = PROJECTS.find((p) => p.id === 'kalmeron-two');
-  assert.ok(kalmeron, 'Kalmeron-Two archive entry must exist');
+  assert.ok(kalmeron, 'Kalmeron-Two entry must exist');
   assert.equal(kalmeron.visibility, 'public');
-  assert.equal(kalmeron.archiveGroup, 'experiments_discontinued');
+  assert.equal(kalmeron.archiveGroup, 'showcase', 'Kalmeron-Two is active and belongs in the showcase');
   assert.equal(kalmeron.featuredOnHome, false);
   assert.equal(kalmeron.statusType, 'experimental');
   assert.equal(kalmeron.repoUrl, 'https://github.com/dahaliztupe-sketch/Kalmeron-Two');

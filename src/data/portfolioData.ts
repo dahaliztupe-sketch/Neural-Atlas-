@@ -1204,19 +1204,19 @@ export const PROJECTS: ProjectItem[] = [
     id: 'kalmeron-two',
     titleEn: 'Kalmeron-Two (Experimental Architecture Prototype)',
     titleAr: 'Kalmeron-Two (نموذج معماري تجريبي)',
-    statusEn: 'Experimental · Stopped Pre-Production',
-    statusAr: 'تجريبي · متوقف قبل التشغيل الإنتاجي',
+    statusEn: 'Experimental · Active Development',
+    statusAr: 'تجريبي · قيد التطوير النشط',
     statusType: 'experimental',
     visibility: 'public',
-    archiveGroup: 'experiments_discontinued',
+    archiveGroup: 'showcase',
     featuredOnHome: false,
     repoUrl: 'https://github.com/dahaliztupe-sketch/Kalmeron-Two',
     descriptionEn:
       'Kalmeron is an experimental platform for Arabic-speaking company founders, built with the help of AI. Chat and sign-in work. Payments and other parts are not enabled yet. I am learning from it how a platform of this size is built.',
     descriptionAr:
       'كالمرون مشروع تجريبي لمنصة عربية لمؤسسي الشركات، بنيته بمساعدة الذكاء الاصطناعي. المحادثة وتسجيل الدخول تعمل، أما الدفع وأجزاء أخرى فلم تُفعّل بعد. أتعلم منه كيف تُبنى منصة بهذا الحجم.',
-    roleEn: 'Directed prototype development using AI tools (paused pre-launch experiment)',
-    roleAr: 'توجيه التطوير باستخدام أدوات الذكاء الاصطناعي (تجربة متوقفة قبل الإطلاق)',
+    roleEn: 'Directed development using AI tools',
+    roleAr: 'توجيه التطوير باستخدام أدوات الذكاء الاصطناعي',
     problemEn:
       'Exploring how multi-step agent orchestration, telemetry pipelines, and approval workflows could coordinate inside a single modular monorepo.',
     problemAr:
@@ -1226,19 +1226,19 @@ export const PROJECTS: ProjectItem[] = [
     approachAr:
       'تجميع بنية تجريبية متعددة الخدمات تشمل واجهات Next.js 16 وReact 19، وخدمات Python FastAPI وLangGraph تجريبية، وتحويلات DuckDB/dbt محلية.',
     outcomeEn:
-      'Preserved openly on GitHub strictly as an archived technical experiment; commercial billing, production infrastructure, and external deployments remain unlaunched.',
+      'Running in production at kalmeron-two.vercel.app and developed in the open on GitHub; commercial billing, payments and several other parts remain unenabled.',
     outcomeAr:
-      'محفوظ كمستودع مفتوح لتجربة تقنية غير مطروحة تجارياً، مع بقاء الإطلاق السحابي والفوترة والتشغيل الفعلي غير مفعّلة.',
+      'يعمل في الإنتاج على kalmeron-two.vercel.app ويُطوَّر علناً على GitHub، مع بقاء الفوترة والدفع وأجزاء أخرى غير مفعّلة.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'DuckDB'],
     fullOverviewEn: [
       'Contains an exploratory Next.js 16 / React 19 workspace layout paired with Python FastAPI and LangGraph orchestration modules.',
       'Includes local analytical pipeline experimentation with DuckDB and dbt without live external production data.',
-      'Explicitly paused prior to commercial readiness—presented here strictly as an experimental engineering exploration rather than a live SaaS product.',
+      'Live in production while it is still being developed; billing, payments and several other parts remain unenabled.',
     ],
     fullOverviewAr: [
       'يضم واجهة تجريبية مبنية على Next.js 16 وReact 19 مرتبطة بوحدات تجريبية عبر Python FastAPI وLangGraph.',
       'يتضمن تجربة لمسار بيانات محلي باستخدام DuckDB وdbt دون الاعتماد على بيانات عملاء حقيقية.',
-      'متوقف قبل الجاهزية الإنتاجية، ويُعرض هنا بشفافية بوصفه تجربة استكشافية لا منتجاً تجارياً قائماً.',
+      'يعمل في الإنتاج بينما لا يزال قيد التطوير، مع بقاء الفوترة والدفع وأجزاء أخرى غير مفعّلة.',
     ],
   },
   {

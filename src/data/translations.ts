@@ -80,7 +80,7 @@ export const TRANSLATIONS = {
     academicBoundarySelfStudyTitle: '2. Independent Study Tracks',
     academicBoundarySelfStudyDesc: 'Completed Elzero Web School C++ fundamentals track (self-paced, non-certificate), ongoing C++ problem solving, and Harvard CS50x — Independent Study / In Progress (reached Week 3).',
     academicBoundaryExperimentsTitle: '3. Personal Experiments',
-    academicBoundaryExperimentsDesc: 'Early-stage prototypes such as Kalmeron-Two (paused pre-production) and past trials preserved in the Experiments & Discontinued Archive.',
+    academicBoundaryExperimentsDesc: 'Early-stage prototypes and past trials preserved in the Experiments & Discontinued Archive.',
     semesterTabCurrent: 'Current First-Year Studies (7 Subjects)',
     semesterTabFuture: 'Upcoming Terms & Planning',
     futureSemestersTitle: 'Upcoming Terms & Unlisted Future Courses',
@@ -130,7 +130,7 @@ export const TRANSLATIONS = {
     filterArchiveExperiments: 'Experiments & Archive',
     projectsShowcaseHeading: 'Main Showcase & Active Practice',
     projectsArchiveHeading: 'Experiments & Discontinued Archive',
-    projectsArchiveNote: 'Archived experiments and stopped pre-production prototypes (such as Kalmeron-Two)—explicitly marked and kept listed for historical context.',
+    projectsArchiveNote: 'Archived experiments and stopped pre-production prototypes, explicitly marked and kept listed for historical context.',
     
     // Learning Notes
     notesTitle: 'Learning Notes',
@@ -602,7 +602,7 @@ export const TRANSLATIONS = {
     academicBoundarySelfStudyTitle: '٢. مسارات التعلّم المستقلة',
     academicBoundarySelfStudyDesc: 'إتمام مسار أكاديمية الزيرو لتأسيس C++ (دراسة ذاتية دون شهادة رسمية)، ومواصلة حل المشكلات بلغة C++، ودراسة Harvard CS50x المستقلة (وصلت إلى الأسبوع الثالث وما زالت مستمرة).',
     academicBoundaryExperimentsTitle: '٣. التجارب الشخصية المؤرشفة',
-    academicBoundaryExperimentsDesc: 'نماذج أولية مثل Kalmeron-Two (متوقف قبل التشغيل الإنتاجي) ومحاولات سابقة محفوظة في أرشيف التجارب، منفصلة عن المنهج الجامعي.',
+    academicBoundaryExperimentsDesc: 'نماذج أولية ومحاولات سابقة محفوظة في أرشيف التجارب، منفصلة عن المنهج الجامعي.',
     semesterTabCurrent: 'الدراسة الحالية · السنة الأولى (٧ مواد)',
     semesterTabFuture: 'الفصول القادمة والتخطيط',
     futureSemestersTitle: 'الفصول القادمة والمقررات غير المدرجة',
@@ -652,7 +652,7 @@ export const TRANSLATIONS = {
     filterArchiveExperiments: 'التجارب والأرشيف المتوقف',
     projectsShowcaseHeading: 'المشاريع الرئيسية والممارسة النشطة',
     projectsArchiveHeading: 'أرشيف التجارب والمشاريع المتوقفة',
-    projectsArchiveNote: 'تجارب ونماذج أولية متوقفة مثل Kalmeron-Two، موسومة بوضوح ومحفوظة للسياق التاريخي، ومفصولة عن المشاريع النشطة.',
+    projectsArchiveNote: 'تجارب ونماذج أولية متوقفة، موسومة بوضوح ومحفوظة للسياق التاريخي، ومفصولة عن المشاريع النشطة.',
     
     // Learning Notes
     notesTitle: 'مذكرات التعلّم',
