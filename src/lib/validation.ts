@@ -104,6 +104,29 @@ export function sanitizeSafeUrl(url?: unknown): string | undefined {
   return isValidUrl(trimmed) ? trimmed : undefined;
 }
 
+/**
+ * Hosts that used to serve this site and no longer do. A record that still points
+ * an image at one of them produces a 404 on every visit (and a console error that
+ * costs the best-practices score), so those URLs are treated as absent and the
+ * card falls back to its local evidence image or placeholder.
+ */
+const RETIRED_ASSET_HOSTS = ['neural-atlas-one.vercel.app'];
+
+export function isRetiredAssetUrl(url?: unknown): boolean {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  try {
+    const host = new URL(url.trim()).hostname.toLowerCase();
+    return RETIRED_ASSET_HOSTS.includes(host);
+  } catch {
+    return false;
+  }
+}
+
+export function sanitizeSafeAssetUrl(url?: unknown): string | undefined {
+  const safe = sanitizeSafeUrl(url);
+  return safe && !isRetiredAssetUrl(safe) ? safe : undefined;
+}
+
 export function isValidOptionalEmail(email?: string): boolean {
   if (!email || !email.trim()) return true;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -241,7 +264,7 @@ export function normalizeProjectRecord(id: string, raw: unknown): ProjectRecord 
     technologies: sanitizeStringArray(r.technologies, 30, 120),
     url: sanitizeSafeUrl(r.url),
     repoUrl: sanitizeSafeUrl(r.repoUrl),
-    coverImageUrl: sanitizeSafeUrl(r.coverImageUrl),
+    coverImageUrl: sanitizeSafeAssetUrl(r.coverImageUrl),
     coverImageAltEn: sanitizeOptionalStringField(r.coverImageAltEn, 300),
     coverImageAltAr: sanitizeOptionalStringField(r.coverImageAltAr, 300),
     roleEn: sanitizeOptionalStringField(r.roleEn, 300),

@@ -4,6 +4,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppErrorBoundary } from '../components/AppErrorBoundary';
 import {
+  isRetiredAssetUrl,
+  sanitizeSafeAssetUrl,
   normalizeProjectRecord,
   normalizeNoteRecord,
   normalizeMilestoneRecord,
@@ -809,5 +811,12 @@ test('localizeProjectTech translates known tags in Arabic RTL and preserves Engl
   assert.equal(localizeProjectTech('C++', true), 'C++');
 });
 
-
-
+test('a cover image pointing at a retired host is dropped so it cannot 404', () => {
+  assert.equal(isRetiredAssetUrl('https://neural-atlas-one.vercel.app/og-preview.png'), true);
+  assert.equal(isRetiredAssetUrl('https://neural-atlas-abdalrahman.netlify.app/og-preview.png'), false);
+  assert.equal(sanitizeSafeAssetUrl('https://neural-atlas-one.vercel.app/og-preview.png'), undefined);
+  assert.equal(
+    sanitizeSafeAssetUrl('https://neural-atlas-abdalrahman.netlify.app/og-preview.png'),
+    'https://neural-atlas-abdalrahman.netlify.app/og-preview.png'
+  );
+});
