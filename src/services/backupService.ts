@@ -96,7 +96,7 @@ const DEFAULT_FALLBACK_PROFILE: ProfileSettingsRecord = {
   learningTracks: LEARNING_TRACKS,
   practicalExperience: PRACTICAL_EXPERIENCE,
   githubUrl: SOCIAL_LINKS.find((s) => s.platform === 'GitHub')?.url || 'https://github.com/dahaliztupe-sketch',
-  linkedinUrl: SOCIAL_LINKS.find((s) => s.platform === 'LinkedIn')?.url || 'https://www.linkedin.com/in/abdalrahman-mostafa-/',
+  linkedinUrl: SOCIAL_LINKS.find((s) => s.platform === 'LinkedIn')?.url || 'https://www.linkedin.com/in/abdalrahmanmostafa/',
   updatedAt: '2026-10-01T00:00:00.000Z',
 };
 
