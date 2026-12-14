@@ -7,6 +7,8 @@ import { Printer, ArrowLeft, ArrowRight } from 'lucide-react';
 export const CvPage: React.FC = () => {
   const { t, isRtl, language, navigate, setSeoOverride } = useApp();
   const content = CV_CONTENT[language === 'ar' ? 'ar' : 'en'];
+  // Header contact line: pick the mail link by its href, never by position.
+  const emailLink = content.links.find((link) => link.href.startsWith('mailto:'));
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export const CvPage: React.FC = () => {
         </h1>
         <p className="text-base text-[var(--color-text)]">{content.headline}</p>
         <p className="text-sm font-mono text-[var(--color-text-subtle)]">
-          {content.location} · {content.links[2].value}
+          {content.location} · {emailLink?.value}
         </p>
       </header>
 
