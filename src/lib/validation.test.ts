@@ -814,6 +814,12 @@ test('localizeProjectTech translates known tags in Arabic RTL and preserves Engl
 test('a cover image pointing at a retired host is dropped so it cannot 404', () => {
   assert.equal(isRetiredAssetUrl('https://neural-atlas-one.vercel.app/og-preview.png'), true);
   assert.equal(isRetiredAssetUrl('https://neural-atlas-abdalrahman.netlify.app/og-preview.png'), false);
+  assert.equal(
+    isRetiredAssetUrl('https://neural-atlas-one-git-main-dahaliztupe-sketch.vercel.app/og-preview.png'),
+    true
+  );
+  assert.equal(isRetiredAssetUrl('https://neural-atlas-one-9f2c1a.vercel.app/og.png'), true);
+  assert.equal(isRetiredAssetUrl('https://wanasbrand.vercel.app/products/a.png'), false, 'the live store project must keep working');
   assert.equal(sanitizeSafeAssetUrl('https://neural-atlas-one.vercel.app/og-preview.png'), undefined);
   assert.equal(
     sanitizeSafeAssetUrl('https://neural-atlas-abdalrahman.netlify.app/og-preview.png'),

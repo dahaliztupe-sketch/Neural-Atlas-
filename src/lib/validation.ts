@@ -112,11 +112,21 @@ export function sanitizeSafeUrl(url?: unknown): string | undefined {
  */
 const RETIRED_ASSET_HOSTS = ['neural-atlas-one.vercel.app'];
 
+// Preview and branch deployments of the same retired project carry a generated
+// suffix (`neural-atlas-one-git-branch-team.vercel.app`, `neural-atlas-one-<hash>.vercel.app`),
+// so the exact host alone is not enough. The live store project is
+// `wanasbrand.vercel.app` and must keep working, so only the atlas prefixes match.
+const RETIRED_ASSET_HOST_PREFIXES = ['neural-atlas-one-', 'neural-atlas-'];
+
 export function isRetiredAssetUrl(url?: unknown): boolean {
   if (typeof url !== 'string' || !url.trim()) return false;
   try {
     const host = new URL(url.trim()).hostname.toLowerCase();
-    return RETIRED_ASSET_HOSTS.includes(host);
+    if (RETIRED_ASSET_HOSTS.includes(host)) return true;
+    return (
+      host.endsWith('.vercel.app') &&
+      RETIRED_ASSET_HOST_PREFIXES.some((prefix) => host.startsWith(prefix))
+    );
   } catch {
     return false;
   }
