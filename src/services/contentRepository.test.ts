@@ -2,8 +2,8 @@ import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { terminate } from 'firebase/firestore';
-import { db, getFirestoreTransportSettings } from '../lib/firebase';
+import { terminate } from 'firebase/firestore/lite';
+import { db } from '../lib/firebase';
 import {
   sanitizeSlug,
   isValidUrl,
@@ -224,11 +224,9 @@ test('REGRESSION: Owner provided course data, 5 public projects, 8 notes, baseli
   assert.equal(linkedin?.url, 'https://www.linkedin.com/in/abdalrahmanmostafa/');
 });
 
-test('REGRESSION: Firestore enforces long-polling transport and classifies 10s backend timeout errors safely', () => {
-  const transport = getFirestoreTransportSettings();
-  assert.equal(transport.experimentalForceLongPolling, true);
-  assert.equal(transport.ignoreUndefinedProperties, true);
-
+test('REGRESSION: Firestore backend timeout errors are classified safely', () => {
+  // The lite SDK has no transport settings to assert: it speaks REST, and this
+  // suite keeps the error classification that the UI depends on.
   assert.equal(
     classifyPublicError(
       new Error(

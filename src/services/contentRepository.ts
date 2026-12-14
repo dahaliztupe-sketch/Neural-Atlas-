@@ -9,7 +9,7 @@ import {
   query,
   where,
   limit,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { clientCache, CACHE_KEYS } from './cacheService';
 import firebaseConfig from '../../firebase-applet-config.json';
