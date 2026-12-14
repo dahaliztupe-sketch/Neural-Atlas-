@@ -9,6 +9,44 @@
     <meta name="apple-mobile-web-app-title" content="Neural Atlas" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      /* First-paint styles for the boot hero above. Kept inline and tiny so the
+         headline can paint before the JavaScript bundle loads. */
+      .na-boot {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 12vh 1.25rem 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: #e8ecf6;
+        background: #05080f;
+        min-height: 100vh;
+        box-sizing: border-box;
+      }
+      .na-boot-eyebrow {
+        margin: 0 0 0.75rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        color: #9fb0c9;
+      }
+      .na-boot-title {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .na-boot-line {
+        margin: 1rem 0 0;
+        font-size: clamp(1rem, 2.6vw, 1.45rem);
+        line-height: 1.4;
+        color: #b9a7f7;
+      }
+      .na-boot-bio {
+        margin: 1.25rem 0 0;
+        font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+        line-height: 1.6;
+        color: #c3cbdb;
+      }
+    </style>
     <title>Neural Atlas - Abdalrahman Mostafa</title>
     <meta name="description" content="Personal portfolio and academic journey of Abdalrahman Mostafa, first-year Intelligent Computing student at Al-Azhar University exploring computer science, C++, and AI." />
     <meta name="robots" content="index, follow" />
@@ -52,7 +90,15 @@
     </noscript>
   </head>
   <body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] antialiased transition-colors duration-200">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Painted before React boots so the first screen is not blank. React replaces it on mount. -->
+      <div class="na-boot" aria-hidden="true">
+        <p class="na-boot-eyebrow">Faculty of Science, Al-Azhar University · Cairo, Egypt</p>
+        <h1 class="na-boot-title">Neural Atlas</h1>
+        <p class="na-boot-line">First-year Intelligent Computing Student. I build small web projects with AI-assisted tools and write about what I learn.</p>
+        <p class="na-boot-bio">First-year Intelligent Computing / Computer Science student at Al-Azhar University in Cairo, Egypt. Self-learning programming since around age 12 through experimentation, independent research, and practical projects while building a rigorous technical foundation before specializing deeply.</p>
+      </div>
+    </div>
     <noscript>
       <main style="max-width:42rem;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6">
         <h1>Neural Atlas - Abdalrahman Mostafa</h1>
