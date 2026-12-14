@@ -141,6 +141,11 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
     links: [
       { label: 'Portfolio', value: 'neural-atlas-abdalrahman.netlify.app', href: '/' },
       { label: 'GitHub', value: 'github.com/dahaliztupe-sketch', href: 'https://github.com/dahaliztupe-sketch' },
+      {
+        label: 'LinkedIn',
+        value: 'linkedin.com/in/abdalrahmanmostafa',
+        href: 'https://www.linkedin.com/in/abdalrahmanmostafa',
+      },
       { label: 'Email', value: 'abdalrahman32008@gmail.com', href: 'mailto:abdalrahman32008@gmail.com' },
     ],
     honestyNote:
@@ -235,6 +240,11 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
     links: [
       { label: 'الموقع', value: 'neural-atlas-abdalrahman.netlify.app', href: '/' },
       { label: 'GitHub', value: 'github.com/dahaliztupe-sketch', href: 'https://github.com/dahaliztupe-sketch' },
+      {
+        label: 'LinkedIn',
+        value: 'linkedin.com/in/abdalrahmanmostafa',
+        href: 'https://www.linkedin.com/in/abdalrahmanmostafa',
+      },
       { label: 'البريد', value: 'abdalrahman32008@gmail.com', href: 'mailto:abdalrahman32008@gmail.com' },
     ],
     honestyNote:
