@@ -32,11 +32,18 @@ function neuralAtlasSeoPlugin(siteUrl: string): Plugin {
     },
     transformIndexHtml(html) {
       if (!normalizedBase) return html;
-      return html
-        .replace('</head>', `  <link rel="canonical" href="${normalizedBase}/" />\n  </head>`)
-        .replace('<meta property="og:url" content="/" />', `<meta property="og:url" content="${normalizedBase}/" />`)
-        .replace('<meta property="og:image" content="/og-preview.png" />', `<meta property="og:image" content="${normalizedBase}/og-preview.png" />`)
-        .replace('<meta name="twitter:image" content="/og-preview.png" />', `<meta name="twitter:image" content="${normalizedBase}/og-preview.png" />`);
+      // Rewrite whatever URL the template carries, absolute or relative, so the
+      // tags stay right when index.html's defaults change, and never add a second
+      // canonical when the template already has one.
+      const withUrls = html
+        .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${normalizedBase}/$2`)
+        .replace(/(<meta property="og:image" content=")[^"]*(" \/>)/, `$1${normalizedBase}/og-preview.png$2`)
+        .replace(/(<meta property="og:image:secure_url" content=")[^"]*(" \/>)/, `$1${normalizedBase}/og-preview.png$2`)
+        .replace(/(<meta name="twitter:image" content=")[^"]*(" \/>)/, `$1${normalizedBase}/og-preview.png$2`)
+        .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${normalizedBase}/$2`);
+      return withUrls.includes('rel="canonical"')
+        ? withUrls
+        : withUrls.replace('</head>', `  <link rel="canonical" href="${normalizedBase}/" />\n  </head>`);
     },
     closeBundle() {
       const resolvedOut = path.resolve(process.cwd(), outDir);
