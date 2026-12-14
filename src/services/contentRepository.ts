@@ -747,7 +747,7 @@ export function buildDefaultProfileSettings(
     learningTracks: LEARNING_TRACKS,
     practicalExperience: PRACTICAL_EXPERIENCE,
     githubUrl: SOCIAL_LINKS.find((s) => s.platform === 'GitHub')?.url || 'https://github.com/dahaliztupe-sketch',
-    linkedinUrl: SOCIAL_LINKS.find((s) => s.platform === 'LinkedIn')?.url || 'https://www.linkedin.com/in/abdalrahman-mostafa-/',
+    linkedinUrl: SOCIAL_LINKS.find((s) => s.platform === 'LinkedIn')?.url || 'https://www.linkedin.com/in/abdalrahmanmostafa/',
     updatedAt,
   };
 }
