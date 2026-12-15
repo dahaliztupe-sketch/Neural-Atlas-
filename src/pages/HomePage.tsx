@@ -323,7 +323,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Compact Unboxed Proof Line */}
-            <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--color-text-subtle)]">
+            <div className="na-hero-meta pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--color-text-subtle)]">
               <span>
                 {isRtl
                   ? `${courses.length} مقررات أكاديمية منشورة`
