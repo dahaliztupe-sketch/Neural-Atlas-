@@ -1252,9 +1252,9 @@ export const PROJECTS: ProjectItem[] = [
     archiveGroup: 'showcase',
     featuredOnHome: true,
     descriptionEn:
-      'WANASBRAND is an online store template in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio and was AI-assisted, then I fixed and improved it. It is the example I show when someone asks me to build them a store, and I learn from it how a full store works. It has no real products or customers of its own.',
+      'WANASBRAND is an online store template in Arabic and English: collections, a cart and cash on delivery. The code started with Google AI Studio and was AI-assisted, then I fixed and improved it. It is the example I use when I offer to build a store for a brand, and I learn from it how a full store works. It has no real products or customers of its own.',
     descriptionAr:
-      'واناس براند قالب متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio وبأدوات ذكاء اصطناعي، ثم أصلحته وحسنته. صار المثال الذي أعرضه عندما يطلب مني أحد بناء متجر له، وأتعلم منه كيف يعمل متجر كامل. لا يحتوي منتجات ولا عملاء حقيقيين خاصين به.',
+      'واناس براند قالب متجر إلكتروني بالعربية والإنجليزية: مجموعات وسلة ودفع عند الاستلام. بدأ الكود بمساعدة Google AI Studio وبأدوات ذكاء اصطناعي، ثم أصلحته وحسنته. صار المثال الذي أستخدمه عندما أعرض بناء متجر لعلامة تجارية، وأتعلم منه كيف يعمل متجر كامل. لا يحتوي منتجات ولا عملاء حقيقيين خاصين به.',
     roleEn: 'AI-Directed Storefront Builder & Product Owner',
     roleAr: 'توجيه البناء بأدوات الذكاء الاصطناعي وإدارة المتجر',
     problemEn:
@@ -1355,12 +1355,12 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Firebase', 'Firestore', 'Firebase Hosting', 'Arabic RTL', 'AI-Directed'],
     fullOverviewEn: [
       'Built for a contractor I work with, from the way his day actually runs: tomorrow\'s places, the waitlist, attendance, and what each worker worked and received.',
-      'Arabic only, right to left, and built to work on a cheap phone on a weak connection.',
+      'Arabic only and right to left.',
       'It has not been piloted with real workers, and the demo link carries made-up names, numbers and records.',
     ],
     fullOverviewAr: [
       'بُنيت لمقاول أعمل معه، من طريقة سير يومه فعلاً: أماكن الغد، وقائمة الانتظار، والحضور، وما عمله كل عامل وما استلمه.',
-      'بالعربية فقط ومن اليمين إلى اليسار، ومبنية لتعمل على هاتف بسيط واتصال ضعيف.',
+      'بالعربية فقط ومن اليمين إلى اليسار.',
       'لم تُجرَّب مع عمال حقيقيين، والنسخة التجريبية تحمل أسماء وأرقاماً وسجلات وهمية.',
     ],
   },

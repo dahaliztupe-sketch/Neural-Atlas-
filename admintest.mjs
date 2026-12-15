@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage']});
+const ctx = await b.createBrowserContext();
+const p = await ctx.newPage();
+await p.setBypassServiceWorker(true);
+await p.setViewport({width:412,height:915,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+const net=[]; const errs=[];
+p.on('request', r=>{ if(/accounts\.google\.com|identitytoolkit|apis\.google\.com|securetoken/.test(r.url())) net.push(r.url().slice(0,60)); });
+p.on('console', m=>{ if(m.type()==='error') errs.push(m.text().slice(0,120)); });
+await p.goto('http://localhost:4173/admin', {waitUntil:'load', timeout:60000});
+await new Promise(r=>setTimeout(r,5000));
+const before = await p.evaluate(()=>document.body.innerText.replace(/\n/g,' | ').slice(0,160));
+const clicked = await p.evaluate(()=>{ const b=[...document.querySelectorAll('button')].find(x=>/sign in/i.test(x.textContent)); if(b){b.click(); return b.textContent.trim().slice(0,40);} return null; });
+await new Promise(r=>setTimeout(r,6000));
+const after = await p.evaluate(()=>document.body.innerText.replace(/\n/g,' | ').slice(0,160));
+console.log(JSON.stringify({before, clicked, after, authNet: [...new Set(net)].slice(0,4), errs: errs.slice(0,3)}));
+await b.close();
