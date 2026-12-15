@@ -346,6 +346,7 @@ export const HomePage: React.FC = () => {
               data-testid="astrolabe-inspector"
               data-active-node={activeNodeId}
               className="pointer-events-auto na-mineral-card rounded-2xl p-3.5 sm:p-4 space-y-2.5"
+              role="group"
               aria-label={t('heroAstrolabeSelectAria')}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
