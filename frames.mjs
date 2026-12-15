@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage']});
+const p = await b.newPage();
+await p.setViewport({width:412,height:915,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+const c = await p.target().createCDPSession();
+await c.send('Network.enable'); await c.send('Network.setCacheDisabled',{cacheDisabled:true});
+await c.send('Emulation.setCPUThrottlingRate',{rate:4});
+await p.evaluateOnNewDocument(() => {
+  window.__f=[]; window.__lcp=[];
+  new PerformanceObserver(l=>{for(const e of l.getEntries()) window.__lcp.push({t:Math.round(e.startTime),tag:e.element&&e.element.tagName,cls:String(e.element&&e.element.className||'').slice(0,28),size:e.size});}).observe({type:'largest-contentful-paint',buffered:true});
+  const tick=()=>{ const el=document.querySelector('.na-boot-bio'); const r=el&&el.getBoundingClientRect();
+    window.__f.push({t:Math.round(performance.now()), boot: !!el, y: r?Math.round(r.y):null, h: r?Math.round(r.height):null, txt: document.body.innerText.length});
+    if (performance.now() < 3000) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+});
+await p.goto('http://localhost:4173/', {waitUntil:'domcontentloaded', timeout:60000});
+await new Promise(r=>setTimeout(r,4000));
+const out = await p.evaluate(()=>({frames: window.__f.filter(f=>f.boot).slice(0,3).concat(window.__f.filter(f=>!f.boot).slice(0,2)), lastBoot: window.__f.filter(f=>f.boot).slice(-1)[0]||null, lcp: window.__lcp}));
+console.log(JSON.stringify(out));
+await b.close();

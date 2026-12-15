@@ -75,19 +75,27 @@ test('academic program contains owner-provided Al-Azhar context and Semester 1 a
   assert.ok(ACADEMIC_PROGRAM.verificationDisclaimerAr.includes('مُدخلة من قِبل صاحب الموقع'));
 });
 
-test('projects expose 5 main showcase entries and an empty archive (only projects with real evidence)', () => {
-  assert.equal(PROJECTS.length, 5, 'Must have 5 main showcase entries and no archive entry');
+test('projects expose 7 main showcase entries and an empty archive (only projects with real evidence)', () => {
+  assert.equal(PROJECTS.length, 7, 'Must have 7 main showcase entries and no archive entry');
 
   const publicProjects = PROJECTS.filter((p) => p.visibility === 'public');
   const showcaseProjects = PROJECTS.filter((p) => p.archiveGroup === 'showcase');
   const archiveProjects = PROJECTS.filter((p) => p.archiveGroup === 'experiments_discontinued');
-  assert.equal(publicProjects.length, 5);
-  assert.equal(showcaseProjects.length, 5);
+  assert.equal(publicProjects.length, 7);
+  assert.equal(showcaseProjects.length, 7);
   assert.equal(archiveProjects.length, 0);
 
   assert.deepEqual(
     showcaseProjects.map((p) => p.id),
-    ['neural-atlas', 'jarvis-ai-assistant', 'cpp-problem-solving', 'kalmeron-two', 'wanasbrand']
+    [
+      'neural-atlas',
+      'jarvis-ai-assistant',
+      'cpp-problem-solving',
+      'kalmeron-two',
+      'wanasbrand',
+      'death-valley-os',
+      'free-work',
+    ]
   );
 
   const jarvis = PROJECTS.find((p) => p.id === 'jarvis-ai-assistant');

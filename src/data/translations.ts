@@ -101,7 +101,7 @@ export const TRANSLATIONS = {
     // Projects
     projectsTitle: 'Projects & Archive',
     projectsSubtitle: 'Clear separation between active showcase projects and archived experiments',
-    projectsIntro: 'Four main showcase and live entries—Neural Atlas, J.A.R.V.I.S. (independent assistant concept), C++ Problem-Solving Practice, and the WANASBRAND store template (practice).',
+    projectsIntro: 'Seven main showcase and live entries—Neural Atlas, J.A.R.V.I.S. (assistant concept), C++ Problem-Solving Practice, the WANASBRAND store template, Kalmeron-Two (experimental), Death Valley OS (Android game, source only), and Free Work (workplace tool).',
     statusPracticing: 'Learning & Practicing',
     statusInDevelopment: 'In Development',
     statusPlanned: 'Planned',
@@ -623,7 +623,7 @@ export const TRANSLATIONS = {
     // Projects
     projectsTitle: 'المشاريع والأرشيف',
     projectsSubtitle: 'فصل واضح بين المشاريع الرئيسية النشطة وأرشيف التجارب السابقة',
-    projectsIntro: 'تضم القائمة أربعة مسارات ومشاريع رئيسية: Neural Atlas، وJ.A.R.V.I.S. (استكشاف مفاهيمي لمساعد ذكي)، وممارسة C++ وحل المشكلات، وقالب متجر WANASBRAND التدريبي.',
+    projectsIntro: 'تضم القائمة سبعة مسارات ومشاريع رئيسية: Neural Atlas، وJ.A.R.V.I.S. (استكشاف مفاهيمي لمساعد ذكي)، وممارسة C++ وحل المشكلات، وقالب متجر WANASBRAND، وKalmeron-Two (تجريبي)، ووادي الموت (لعبة أندرويد، كود فقط)، وفري وورك (أداة عمل ميداني).',
     statusPracticing: 'تعلّم وممارسة مستمرة',
     statusInDevelopment: 'قيد التطوير',
     statusPlanned: 'مخطط مستقبلاً',

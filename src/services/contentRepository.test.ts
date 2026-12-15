@@ -106,7 +106,7 @@ test('stripUndefined removes undefined keys so Firestore setDoc draft saves do n
 
 test('getImportPreview accurately counts existing real items and 8 learning notes', () => {
   const preview = getImportPreview();
-  assert.equal(preview.projectsCount, 5, 'Should reflect 4 showcase + 1 archive projects');
+  assert.equal(preview.projectsCount, 7, 'Should reflect 7 showcase projects and an empty archive');
   assert.equal(preview.coursesCount, 7, 'Should reflect the 7 owner-provided first-year subjects');
   assert.equal(preview.notesCount, 8, 'Should reflect the 8 published learning notes');
   assert.equal(preview.milestonesCount, 6, 'Should reflect the 6 factual timeline milestones');
@@ -203,16 +203,16 @@ test('REGRESSION: Local Firestore rules harden read, write schema, URL protocol,
   );
 });
 
-test('REGRESSION: Owner provided course data, 5 public projects, 8 notes, baseline fallbacks, and social links remain factual', () => {
+test('REGRESSION: Owner provided course data, 7 public projects, 8 notes, baseline fallbacks, and social links remain factual', () => {
   assert.equal(COURSES.length, 7, 'Must maintain exactly 7 owner-provided first-year course titles');
-  assert.equal(PROJECTS.length, 5, 'Must maintain 4 main showcase entries + 1 archive entry');
-  assert.equal(PROJECTS.filter((p) => p.visibility === 'public').length, 5);
+  assert.equal(PROJECTS.length, 7, 'Must maintain 7 main showcase entries and an empty archive');
+  assert.equal(PROJECTS.filter((p) => p.visibility === 'public').length, 7);
 
   const baselineProjects = getLocalPublicProjectsBaseline();
   const baselineCourses = getLocalPublicCoursesBaseline();
   const baselineMilestones = getLocalPublicMilestonesBaseline();
   const baselineNotes = getLocalPublicNotesBaseline();
-  assert.equal(baselineProjects.length, 5);
+  assert.equal(baselineProjects.length, 7);
   assert.equal(baselineCourses.length, 7);
   assert.equal(baselineMilestones.length, 6);
   assert.equal(baselineNotes.length, 8);
