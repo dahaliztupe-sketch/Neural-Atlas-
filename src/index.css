@@ -34,6 +34,7 @@
     --color-text: #f8fafc;
     --color-text-muted: #9aa9be;
     --color-text-subtle: #8596ae;
+    --hero-meta-band: transparent;
     --color-status-success: #34d399;
     --color-status-warning: #fbbf24;
 
@@ -74,6 +75,7 @@
     --color-text: #0f172a;
     --color-text-muted: #1e293b;
     --color-text-subtle: #516278;
+    --hero-meta-band: rgba(244, 246, 251, 0.92);
     --color-status-success: #047857;
     --color-status-warning: #b45309;
 
@@ -532,4 +534,22 @@ html.light .na-shimmer {
   .na-cv > section:first-of-type {
     break-inside: avoid;
   }
+}
+
+/* The hero proof line is 12px mono sitting on the hero veil, where the backdrop
+   can land mid-luminance in light mode and no text colour reaches 4.5:1. The
+   band is painted behind the text, absolutely positioned, so the line does not
+   move; dark mode keeps it transparent. */
+.na-hero-meta {
+  position: relative;
+}
+
+.na-hero-meta::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem -0.5rem;
+  border-radius: 0.5rem;
+  background: var(--hero-meta-band);
+  z-index: -1;
+  pointer-events: none;
 }

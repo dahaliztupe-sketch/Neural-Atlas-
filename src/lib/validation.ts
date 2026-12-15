@@ -193,7 +193,7 @@ export function formatLocalizedDate(value: string | undefined, language: Languag
   const ms = Date.parse(value);
   if (Number.isNaN(ms)) return null;
   try {
-    return new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG' : 'en-US', {
+    return new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
