@@ -1,6 +1,8 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import { loadFirebaseAuth } from '../lib/firebase';
+import { useApp } from './AppContext';
+import { matchRoute } from '../router/router';
 import { isConfiguredOwner, isPlaceholderEmailConfigured, OWNER_EMAIL_ALLOWLIST } from '../lib/adminConfig';
 
 interface AuthContextType {
@@ -17,12 +19,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Only these routes read the signed-in user, so only they pay for the auth SDK
+// (which also pulls Google's api.js for the sign-in popup). The public pages
+// never touch it.
+const AUTH_ROUTES = new Set(['notes', 'note-detail', 'project-detail', 'admin']);
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const { currentPath } = useApp();
+  const needsAuth = useMemo(() => AUTH_ROUTES.has(matchRoute(currentPath).routeName), [currentPath]);
 
   useEffect(() => {
+    if (!needsAuth) return;
     let unsubscribe: (() => void) | undefined;
     let cancelled = false;
 
@@ -51,7 +61,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       cancelled = true;
       unsubscribe?.();
     };
-  }, []);
+  }, [needsAuth]);
 
   const signInWithGoogle = async () => {
     setError(null);
