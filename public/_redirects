@@ -1,16 +1,16 @@
-# SPA routes, one line each. Real files (assets, sw.js, sitemap.xml) are served
-# first by Pages, so these only catch the app's own routes. Anything else gets
-# a real 404 instead of a 200 that tells crawlers a page exists.
-/projects/*  /index.html  200
-/notes/*     /index.html  200
-/admin       /index.html  200
-/admin/*     /index.html  200
-/            /index.html  200
-/about       /index.html  200
-/academic    /index.html  200
-/projects    /index.html  200
-/notes       /index.html  200
-/milestones  /index.html  200
-/connect     /index.html  200
-/cv          /index.html  200
-/*           /404.html    404
+# SPA routes -> the app shell. Cloudflare Pages only proxies (200) to a
+# relative path, and proxying to /index.html bounces through Pages' own
+# index.html -> / redirect, so the shell is addressed at / instead.
+# Unmatched paths fall through to Pages' automatic 404.html (a 404 rewrite
+# rule is not supported here and would be ignored).
+/projects/*  /  200
+/notes/*     /  200
+/admin       /  200
+/admin/*     /  200
+/about       /  200
+/academic    /  200
+/projects    /  200
+/notes       /  200
+/milestones  /  200
+/connect     /  200
+/cv          /  200
