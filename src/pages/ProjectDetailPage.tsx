@@ -103,7 +103,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
 
   useEffect(() => {
     if (!project) {
-      setSeoOverride(null);
+      // Only flag once the lookup has settled, so a slow load is not mistaken
+      // for a missing project.
+      setSeoOverride(queryResult === undefined ? null : { notFound: true });
       return;
     }
     const title = isRtl

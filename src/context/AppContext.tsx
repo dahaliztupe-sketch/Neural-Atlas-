@@ -93,6 +93,16 @@ function updateCanonicalLink(href: string) {
   link.setAttribute('href', href);
 }
 
+function removeCanonicalLink() {
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link && link.parentNode) link.parentNode.removeChild(link);
+}
+
+function removeJsonLdScript() {
+  const script = document.querySelector('script[data-na-jsonld="true"]');
+  if (script && script.parentNode) script.parentNode.removeChild(script);
+}
+
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     try {
@@ -305,6 +315,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       import.meta.env.VITE_SITE_URL,
       typeof window !== 'undefined' ? window.location.origin : ''
     );
+    // A page that does not exist must not claim a canonical URL: pointing at
+    // itself asks crawlers to index a 404, and pointing at the home page would
+    // describe it as a duplicate of the home page. The route is already
+    // noindex, so the tag is dropped and og:url falls back to the site root.
+    const isNotFound =
+      currentRoute.routeName === 'not-found' || seoOverride?.notFound === true;
     const canonicalUrl = origin
       ? `${origin}${normalizePath(currentPath)}`
       : normalizePath(currentPath);
@@ -315,7 +331,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     updateMetaTag('meta[property="og:title"]', 'content', finalTitle);
     updateMetaTag('meta[property="og:description"]', 'content', finalDesc);
     updateMetaTag('meta[property="og:type"]', 'content', seoOverride?.type || 'website');
-    updateMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
+    updateMetaTag('meta[property="og:url"]', 'content', isNotFound ? (origin ? `${origin}/` : '/') : canonicalUrl);
     updateMetaTag('meta[property="og:image"]', 'content', origin ? `${origin}/og-preview.png` : '/og-preview.png');
     updateMetaTag('meta[property="og:image:alt"]', 'content', `${finalTitle} — ${owner}`);
     updateMetaTag('meta[property="og:locale"]', 'content', isRtl ? 'ar_EG' : 'en_US');
@@ -324,19 +340,27 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     updateMetaTag('meta[name="twitter:description"]', 'content', finalDesc);
     updateMetaTag('meta[name="twitter:image"]', 'content', origin ? `${origin}/og-preview.png` : '/og-preview.png');
     updateMetaTag('meta[name="theme-color"]', 'content', theme === 'light' ? '#f4f6fb' : '#050811');
-    updateCanonicalLink(canonicalUrl);
+    if (isNotFound) {
+      removeCanonicalLink();
+    } else {
+      updateCanonicalLink(canonicalUrl);
+    }
 
-    const jsonLd = buildStructuredDataJsonLd({
-      routeName: currentRoute.routeName,
-      language,
-      title: finalTitle,
-      description: finalDesc,
-      canonicalUrl,
-      origin,
-      profile: publicProfile,
-      override: seoOverride,
-    });
-    upsertJsonLdScript(jsonLd);
+    if (isNotFound) {
+      removeJsonLdScript();
+    } else {
+      const jsonLd = buildStructuredDataJsonLd({
+        routeName: currentRoute.routeName,
+        language,
+        title: finalTitle,
+        description: finalDesc,
+        canonicalUrl,
+        origin,
+        profile: publicProfile,
+        override: seoOverride,
+      });
+      upsertJsonLdScript(jsonLd);
+    }
   }, [currentRoute.routeName, currentPath, isRtl, language, theme, publicProfile, seoOverride, t]);
 
   return (

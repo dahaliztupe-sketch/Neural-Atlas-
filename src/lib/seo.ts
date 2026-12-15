@@ -252,7 +252,7 @@ export function resolveBaseSiteUrl(envSiteUrl?: string | null, runtimeOrigin?: s
 }
 
 export function resolveRobotsMetaContent(routeName: RouteName, override?: SeoOverride | null): string {
-  if (routeName === 'admin' || routeName === 'not-found' || override?.noIndex) {
+  if (routeName === 'admin' || routeName === 'not-found' || override?.noIndex || override?.notFound) {
     return 'noindex, nofollow';
   }
   return 'index, follow';
