@@ -138,6 +138,11 @@ html.light .na-mineral-card {
   transform: translateY(-2px);
 }
 
+.na-mineral-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
