@@ -5,11 +5,74 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# SPA fallback. Real files (assets, sw.js, sitemap.xml) are served first.
+# SPA fallback, route by route. Real files (assets, sw.js, sitemap.xml) are
+# served first, so these only catch the app's own routes. Anything else gets
+# a real 404 instead of a 200 that tells crawlers a page exists.
+
 [[redirects]]
-  from = "/*"
+  from = "/projects/*"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/notes/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/academic"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/projects"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/notes"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/milestones"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/connect"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/cv"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
 
 [[headers]]
   for = "/*"

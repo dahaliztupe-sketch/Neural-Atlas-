@@ -74,7 +74,23 @@ export default defineConfig(({ mode }) => {
       ? vercelHost
       : `https://${vercelHost}`
     : '';
-  const configuredSiteUrl = env.VITE_SITE_URL || process.env.VITE_SITE_URL || normalizedVercelUrl || '';
+  // Netlify sets URL and DEPLOY_PRIME_URL on every build. Reading them keeps the
+  // sitemap and robots absolute even when VITE_SITE_URL is not configured, which
+  // is the difference between a valid sitemap and one full of relative <loc>s.
+  const netlifyUrl =
+    process.env.URL || process.env.DEPLOY_PRIME_URL || env.URL || env.DEPLOY_PRIME_URL || '';
+  const normalizedNetlifyUrl = netlifyUrl
+    ? /^https?:\/\//i.test(netlifyUrl)
+      ? netlifyUrl
+      : `https://${netlifyUrl}`
+    : '';
+  const DEFAULT_PRODUCTION_SITE_URL = 'https://neural-atlas-abdalrahman.netlify.app';
+  const configuredSiteUrl =
+    env.VITE_SITE_URL ||
+    process.env.VITE_SITE_URL ||
+    normalizedNetlifyUrl ||
+    normalizedVercelUrl ||
+    DEFAULT_PRODUCTION_SITE_URL;
 
   return {
     plugins: [

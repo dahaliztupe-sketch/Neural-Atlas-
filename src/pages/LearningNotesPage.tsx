@@ -224,7 +224,9 @@ export const LearningNotesPage: React.FC<LearningNotesPageProps> = ({ noteId }) 
 
   useEffect(() => {
     if (!noteId || !activeNote) {
-      setSeoOverride(null);
+      // A note URL that matches nothing is a dead page: flag it once the notes
+      // have loaded, so it loses its canonical and stays out of the index.
+      setSeoOverride(noteId && notes.length > 0 ? { notFound: true } : null);
       return;
     }
     const title = isRtl
@@ -244,7 +246,7 @@ export const LearningNotesPage: React.FC<LearningNotesPageProps> = ({ noteId }) 
       noIndex: activeNote.publicationStatus !== 'published',
     });
     return () => setSeoOverride(null);
-  }, [noteId, activeNote, isRtl, setSeoOverride, t]);
+  }, [noteId, activeNote, notes.length, isRtl, setSeoOverride, t]);
 
   const activeNoteMeta = useMemo(() => {
     if (!activeNote) return { categoryKey: null, categoryTitle: null, tags: [] as string[] };

@@ -118,6 +118,9 @@ export interface SeoOverride {
   itemName?: string;
   courses?: SeoCourseSchemaItem[];
   noIndex?: boolean;
+  // Set by a detail route when the requested item does not exist, so the SEO
+  // layer can drop the canonical and keep the page out of the index.
+  notFound?: boolean;
 }
 
 export type CollectionLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
