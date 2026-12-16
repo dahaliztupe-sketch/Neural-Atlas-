@@ -17,6 +17,7 @@ export const ProjectsPage: React.FC = () => {
   const { t, isRtl, navigate } = useApp();
   const [filter, setFilter] = useState<ProjectListFilter>('all');
   const [techFilter, setTechFilter] = useState<string>('all');
+  const [techFiltersOpen, setTechFiltersOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const fetchProjects = useCallback(() => getPublishedProjectsResult(), []);
@@ -219,6 +220,18 @@ export const ProjectsPage: React.FC = () => {
 
           {/* Dynamic Technology Filter Buttons */}
           {uniqueTechnologies.length > 0 && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => setTechFiltersOpen((open) => !open)}
+                aria-expanded={techFiltersOpen || techFilter !== 'all'}
+                className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-subtle)] hover:text-[var(--color-text)] transition-colors cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+              >
+                {isRtl
+                  ? `تصفية بالتقنية (${uniqueTechnologies.length}) ${techFiltersOpen || techFilter !== 'all' ? '−' : '+'}`
+                  : `Filter by technology (${uniqueTechnologies.length}) ${techFiltersOpen || techFilter !== 'all' ? '−' : '+'}`}
+              </button>
+              {(techFiltersOpen || techFilter !== 'all') && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <button
                 type="button"
@@ -248,6 +261,8 @@ export const ProjectsPage: React.FC = () => {
                   </button>
                 );
               })}
+            </div>
+              )}
             </div>
           )}
         </div>

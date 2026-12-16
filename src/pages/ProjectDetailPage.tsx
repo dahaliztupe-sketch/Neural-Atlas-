@@ -6,6 +6,7 @@ import { CACHE_KEYS } from '../services/cacheService';
 import { useCachedResource } from '../hooks/useCachedResource';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { resolveProjectLinks } from '../data/projectEvidence';
+import { PROJECT_CASE_STUDIES } from '../data/projectCaseStudies';
 import {
   DataQueryResult,
   SingleDataQueryResult,
@@ -209,6 +210,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
 
   const { evidence, repoUrl, liveUrl } = resolveProjectLinks(project);
   const evidenceImages = evidence?.images ?? [];
+  const caseStudy = PROJECT_CASE_STUDIES[projectId] ?? null;
   const hasRepoLink = Boolean(repoUrl && isValidUrl(repoUrl));
   const hasLiveLink = Boolean(liveUrl && isValidUrl(liveUrl));
 
@@ -421,6 +423,123 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
                 </h3>
                 <p className="text-[var(--color-text-muted)] leading-relaxed">{roleText}</p>
               </div>
+            )}
+          </section>
+        )}
+
+        {/* 2b. Case study: decisions, what broke, and what works today */}
+        {caseStudy && (
+          <section className="pt-8 border-t border-[var(--color-border-subtle)] space-y-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)]">
+                {isRtl ? 'قرارات واللي اتكسر' : 'Decisions & what broke'}
+              </h2>
+              <p className="text-[11px] font-mono text-[var(--color-text-subtle)]">
+                {isRtl ? 'مراجَع على المشروع الشغال · ' : 'Checked against the running project · '}
+                {caseStudy.verified}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+              <div className="space-y-1.5">
+                <h3 className="font-mono text-xs text-[var(--color-text)] font-semibold">
+                  {isRtl ? 'شغال دلوقتي' : 'Works today'}
+                </h3>
+                <p className="text-[var(--color-text-muted)] leading-relaxed">
+                  {isRtl ? caseStudy.worksAr : caseStudy.worksEn}
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="font-mono text-xs text-[var(--color-text)] font-semibold">
+                  {isRtl ? 'لسه مش شغال' : 'Not yet'}
+                </h3>
+                <p className="text-[var(--color-text-muted)] leading-relaxed">
+                  {isRtl ? caseStudy.notYetAr : caseStudy.notYetEn}
+                </p>
+              </div>
+            </div>
+
+            {caseStudy.decisions.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="font-mono text-xs text-[var(--color-text-subtle)] uppercase tracking-wider">
+                  {isRtl ? 'قرارات ومقايضات' : 'Decisions & tradeoffs'}
+                </h3>
+                <ul className="space-y-4">
+                  {caseStudy.decisions.map((decision) => (
+                    <li
+                      key={decision.titleEn}
+                      className="rounded-lg border border-[var(--color-border-subtle)] p-4 space-y-1.5"
+                    >
+                      <h4 className="text-sm font-semibold text-[var(--color-text)]">
+                        {isRtl ? decision.titleAr : decision.titleEn}
+                      </h4>
+                      <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
+                        {isRtl ? decision.choiceAr : decision.choiceEn}
+                      </p>
+                      <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] mr-2">
+                          {isRtl ? 'ليه' : 'Why'}
+                        </span>
+                        {isRtl ? decision.whyAr : decision.whyEn}
+                      </p>
+                      <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-primary)] mr-2">
+                          {isRtl ? 'المقابل' : 'Cost'}
+                        </span>
+                        {isRtl ? decision.tradeoffAr : decision.tradeoffEn}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {caseStudy.breaks.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="font-mono text-xs text-[var(--color-text-subtle)] uppercase tracking-wider">
+                  {isRtl ? 'اللي اتكسر وإزاي اتصلح' : 'What broke, and what fixed it'}
+                </h3>
+                <ul className="space-y-3">
+                  {caseStudy.breaks.map((item) => (
+                    <li key={item.symptomEn} className="text-sm space-y-1">
+                      <p className="text-[var(--color-text)] font-medium leading-relaxed">
+                        {isRtl ? item.symptomAr : item.symptomEn}
+                      </p>
+                      <p className="text-[var(--color-text-muted)] leading-relaxed">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-subtle)] mr-2">
+                          {isRtl ? 'السبب' : 'Cause'}
+                        </span>
+                        {isRtl ? item.causeAr : item.causeEn}
+                      </p>
+                      <p className="text-[var(--color-text-muted)] leading-relaxed">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] mr-2">
+                          {isRtl ? 'الإصلاح' : 'Fix'}
+                        </span>
+                        {isRtl ? item.fixAr : item.fixEn}
+                        {item.fixUrl && (
+                          <a
+                            href={item.fixUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ms-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] underline underline-offset-2 hover:text-[var(--color-text)]"
+                          >
+                            {isRtl ? 'شوف التغيير' : 'see the change'}
+                          </a>
+                        )}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {(isRtl ? caseStudy.runAr : caseStudy.runEn) && (
+              <p className="text-sm text-[var(--color-text-subtle)] leading-relaxed">
+                <span className="font-mono text-[11px] uppercase tracking-wider mr-2">
+                  {isRtl ? 'تشغيله' : 'Run it'}
+                </span>
+                {isRtl ? caseStudy.runAr : caseStudy.runEn}
+              </p>
             )}
           </section>
         )}
