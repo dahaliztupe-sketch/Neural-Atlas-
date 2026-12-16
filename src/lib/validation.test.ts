@@ -432,7 +432,7 @@ test('AppErrorBoundary renders branded Calm Computational Atlas fallback UI in E
   assert.equal(htmlEn.includes('role="alert"'), true);
   assert.equal(htmlEn.includes('dir="ltr"'), true);
   assert.equal(htmlEn.includes('VIEW RECOVERY'), true);
-  assert.equal(htmlEn.includes('Neural Atlas'), true);
+  assert.equal(htmlEn.includes('Abdalrahman Mostafa'), true);
   assert.equal(htmlEn.includes('Return to Home'), true);
   assert.equal(htmlEn.includes('Retry'), true);
 
@@ -446,7 +446,7 @@ test('AppErrorBoundary renders branded Calm Computational Atlas fallback UI in E
 
   assert.equal(htmlAr.includes('dir="rtl"'), true);
   assert.equal(htmlAr.includes('استعادة المسار'), true);
-  assert.equal(htmlAr.includes('أطلس الشبكات العصبية'), true);
+  assert.equal(htmlAr.includes('عبدالرحمن مصطفى'), true);
   assert.equal(htmlAr.includes('العودة إلى الرئيسية'), true);
   assert.equal(htmlAr.includes('إعادة تحميل التطبيق'), true);
 });

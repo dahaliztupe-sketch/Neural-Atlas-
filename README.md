@@ -3,7 +3,7 @@
 
   <br />
 
-  <h1>Neural Atlas</h1>
+  <h1>Abdalrahman Mostafa</h1>
   <p>
     <strong>Bilingual (EN / AR) Academic Record, Computational Practice Showcase &amp; Firebase-Backed CMS</strong>
   </p>
@@ -37,7 +37,7 @@
 
 ## Overview
 
-**Neural Atlas** is the personal portfolio, academic documentation platform, and fail-closed CMS of **Abdalrahman Mostafa**, a first-year Intelligent Computing student at the Faculty of Science, Al-Azhar University.
+This repository is the personal portfolio, academic documentation platform, and fail-closed CMS of **Abdalrahman Mostafa**, a first-year Intelligent Computing student at the Faculty of Science, Al-Azhar University.
 
 The platform is engineered around **evidence-first documentation**:
 
