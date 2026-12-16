@@ -118,6 +118,8 @@ export async function loadFirebaseAuth() {
       googleProvider: new sdk.GoogleAuthProvider(),
       onAuthStateChanged: sdk.onAuthStateChanged,
       signInWithPopup: sdk.signInWithPopup,
+      signInWithCredential: sdk.signInWithCredential,
+      credentialFromIdToken: sdk.GoogleAuthProvider.credential,
       signOut: sdk.signOut,
     };
   } catch (err) {

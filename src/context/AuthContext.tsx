@@ -4,6 +4,11 @@ import { loadFirebaseAuth } from '../lib/firebase';
 import { useApp } from './AppContext';
 import { matchRoute } from '../router/router';
 import { isConfiguredOwner, isPlaceholderEmailConfigured, OWNER_EMAIL_ALLOWLIST } from '../lib/adminConfig';
+import {
+  requestBrokerIdToken,
+  resolveAuthStrategy,
+  resolveBrokerEndpoint,
+} from '../lib/authStrategy';
 
 interface AuthContextType {
   user: User | null;
@@ -70,7 +75,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (!sdk || !sdk.auth || !sdk.auth.app) {
         throw new Error('Firebase Authentication is not configured or unavailable.');
       }
-      await sdk.signInWithPopup(sdk.auth, sdk.googleProvider);
+      // Which route the Google exchange takes is a host decision, not an app
+      // one; see src/lib/authStrategy.ts. The default is the Firebase popup.
+      const strategy = resolveAuthStrategy(import.meta.env.VITE_AUTH_STRATEGY);
+      if (strategy === 'broker') {
+        const idToken = await requestBrokerIdToken(
+          resolveBrokerEndpoint(import.meta.env.VITE_AUTH_BROKER_ENDPOINT)
+        );
+        await sdk.signInWithCredential(sdk.auth, sdk.credentialFromIdToken(idToken));
+      } else {
+        await sdk.signInWithPopup(sdk.auth, sdk.googleProvider);
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error('Google Sign-In failed:', err);
