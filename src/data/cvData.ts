@@ -139,7 +139,7 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
     practical: ['Organising operational records and data in Microsoft Excel.'],
     linksHeading: 'Links',
     links: [
-      { label: 'Portfolio', value: 'neural-atlas-abdalrahman.netlify.app', href: '/' },
+      { label: 'Portfolio', value: 'abdalrahman-neural-atlas.pages.dev', href: '/' },
       { label: 'GitHub', value: 'github.com/dahaliztupe-sketch', href: 'https://github.com/dahaliztupe-sketch' },
       {
         label: 'LinkedIn',
@@ -238,7 +238,7 @@ export const CV_CONTENT: Record<'en' | 'ar', CvContent> = {
     practical: ['تنظيم السجلات التشغيلية والبيانات في Microsoft Excel.'],
     linksHeading: 'الروابط',
     links: [
-      { label: 'الموقع', value: 'neural-atlas-abdalrahman.netlify.app', href: '/' },
+      { label: 'الموقع', value: 'abdalrahman-neural-atlas.pages.dev', href: '/' },
       { label: 'GitHub', value: 'github.com/dahaliztupe-sketch', href: 'https://github.com/dahaliztupe-sketch' },
       {
         label: 'LinkedIn',

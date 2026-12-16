@@ -84,7 +84,7 @@ export default defineConfig(({ mode }) => {
       ? netlifyUrl
       : `https://${netlifyUrl}`
     : '';
-  const DEFAULT_PRODUCTION_SITE_URL = 'https://neural-atlas-abdalrahman.netlify.app';
+  const DEFAULT_PRODUCTION_SITE_URL = 'https://abdalrahman-neural-atlas.pages.dev';
   const configuredSiteUrl =
     env.VITE_SITE_URL ||
     process.env.VITE_SITE_URL ||

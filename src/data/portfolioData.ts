@@ -1330,7 +1330,7 @@ export const PROJECTS: ProjectItem[] = [
     archiveGroup: 'showcase',
     featuredOnHome: false,
     url: 'https://free-work-demo-7k2.web.app',
-    coverImageUrl: 'https://neural-atlas-abdalrahman.netlify.app/projects/free-work-demo.webp',
+    coverImageUrl: 'https://abdalrahman-neural-atlas.pages.dev/projects/free-work-demo.webp',
     coverImageAltEn:
       'Free Work demo sign-in screen in Arabic, with a banner saying it is a demo built on made-up data',
     coverImageAltAr: 'شاشة دخول النسخة التجريبية من فري وورك بالعربية، مع تنبيه أنها نسخة ببيانات وهمية',
