@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
     mainNavAria: 'Main Navigation',
     mobileNavAria: 'Mobile Navigation',
     toggleMenuAria: 'Toggle navigation menu',
-    graphAria: 'Neural Atlas constellation graph',
+    graphAria: 'Abdalrahman Mostafa constellation graph',
     
     // Hero & Home
     heroGreeting: 'Academic Journey & Computational Practice',
@@ -38,9 +38,9 @@ export const TRANSLATIONS = {
     futureRoadmapDesc: 'Current first-year Faculty of Science coursework alongside independent study status CS50x: Week 3 (ongoing).',
     
     // 3D Scene & Fallback
-    heroSceneCaption: 'Interactive Computational Constellation · Neural Atlas 3D Core',
-    heroScenePlaceholderCaption: 'Interactive Computational Constellation · Neural Atlas 3D Core',
-    placeholder3dTag: 'Neural Atlas 3D Interactive Core Scene',
+    heroSceneCaption: 'Interactive Computational Constellation · Abdalrahman Mostafa 3D Core',
+    heroScenePlaceholderCaption: 'Interactive Computational Constellation · Abdalrahman Mostafa 3D Core',
+    placeholder3dTag: 'Abdalrahman Mostafa 3D Interactive Core Scene',
     fallback3dTitle: '2D Computational Constellation (Static Fallback)',
     fallback3dDesc: 'WebGL graphics acceleration is unavailable in this environment. Displaying foundational concept constellation.',
     sceneInteractiveTip: 'Drag or move cursor to rotate scene · Click nodes to inspect',
@@ -263,7 +263,7 @@ export const TRANSLATIONS = {
 
     // Editorial Evidence-First Atlas, Accessibility & Recovery
     skipToContent: 'Skip to main content',
-    heroHeadlineLead: 'Neural Atlas',
+    heroHeadlineLead: 'Abdalrahman Mostafa',
     heroHeadlineAccent: 'First-year Intelligent Computing Student. I build small web projects with AI-assisted tools and write about what I learn.',
     heroPanelEyebrow: 'PORTFOLIO LEDGER',
     heroPanelTitle: 'Evidence-First Academic Record',
@@ -539,7 +539,7 @@ export const TRANSLATIONS = {
     mainNavAria: 'التنقل الرئيسي',
     mobileNavAria: 'قائمة التنقل للأجهزة المحمولة',
     toggleMenuAria: 'تبديل قائمة التنقل',
-    graphAria: 'رسم بياني توضيحي لمخطط أطلس الشبكات العصبية',
+    graphAria: 'رسم بياني توضيحي لمخطط عبدالرحمن مصطفى',
     
     // Hero & Home
     heroGreeting: 'المسار الأكاديمي والممارسة البرمجية',
@@ -560,9 +560,9 @@ export const TRANSLATIONS = {
     futureRoadmapDesc: 'الدراسة الجامعية الحالية في السنة الأولى بكلية العلوم بالتوازي مع مساق Harvard CS50x بحالة CS50x: Week 3 (مستمر).',
     
     // 3D Scene & Fallback
-    heroSceneCaption: 'كوكبة حوسبية تفاعلية · نواة أطلس الشبكات العصبية ثلاثية الأبعاد',
-    heroScenePlaceholderCaption: 'كوكبة حوسبية تفاعلية · نواة أطلس الشبكات العصبية ثلاثية الأبعاد',
-    placeholder3dTag: 'مشهد تفاعلي ثلاثي الأبعاد لنواة أطلس الشبكات العصبية',
+    heroSceneCaption: 'كوكبة حوسبية تفاعلية · نواة عبدالرحمن مصطفى ثلاثية الأبعاد',
+    heroScenePlaceholderCaption: 'كوكبة حوسبية تفاعلية · نواة عبدالرحمن مصطفى ثلاثية الأبعاد',
+    placeholder3dTag: 'مشهد تفاعلي ثلاثي الأبعاد لنواة عبدالرحمن مصطفى',
     fallback3dTitle: 'مخطط كوكبة حوسبية ثنائية الأبعاد (عرض بديل ثابت)',
     fallback3dDesc: 'تسريع رسوميات WebGL غير متوفر في وضع العرض الحالي. يتم عرض كوكبة المفاهيم الأساسية بشكل ثابت.',
     sceneInteractiveTip: 'اسحب أو حرّك المؤشر لتدوير المشهد · انقر على العقد للاستكشاف',
@@ -785,7 +785,7 @@ export const TRANSLATIONS = {
 
     // Editorial Evidence-First Atlas, Accessibility & Recovery
     skipToContent: 'تخطّي إلى المحتوى الرئيسي',
-    heroHeadlineLead: 'أطلس الشبكات العصبية',
+    heroHeadlineLead: 'عبدالرحمن مصطفى',
     heroHeadlineAccent: 'طالب بالسنة الأولى في الحوسبة الذكية. أبني مشاريع ويب صغيرة بمساعدة أدوات الذكاء الاصطناعي، وأكتب عمّا أتعلّم.',
     heroPanelEyebrow: 'سجل المحفظة',
     heroPanelTitle: 'توثيق أكاديمي قائم على الشفافية',
