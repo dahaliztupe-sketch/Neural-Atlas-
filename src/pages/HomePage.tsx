@@ -521,72 +521,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Academic Curriculum Snapshot */}
-      <section id="academic-section" className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-[var(--color-border-subtle)]">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[var(--color-secondary)] mb-1">
-              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{termDisplay}</span>
-            </div>
-            <h2 className="text-2xl font-bold text-[var(--color-text)] tracking-tight">
-              {t('academicTitle')}
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => navigate('/academic')}
-            className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] transition-colors cursor-pointer self-start md:self-auto focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] rounded-sm"
-          >
-            <span>{courses.length === 7 ? t('heroViewAllCourses') : t('btnExploreCourses')}</span>
-            <DirectionalArrow className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div aria-live="polite">
-          {coursesError ? (
-            <div className="p-6 rounded-2xl border border-red-500/30 bg-red-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-red-400 font-semibold text-sm">
-                  <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{t('publicLoadErrorTitle')}</span>
-                </div>
-                <p className="text-xs text-[var(--color-text-muted)]">{t('publicLoadErrorDesc')}</p>
-              </div>
-              <button
-                type="button"
-                onClick={loadHomeData}
-                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg border border-red-400/40 bg-red-500/10 text-xs font-medium text-[var(--color-text)] hover:bg-red-500/20 transition-colors cursor-pointer shrink-0"
-              >
-                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t('retryAction')}</span>
-              </button>
-            </div>
-          ) : coursesLoading && courses.length === 0 ? (
-            <EmptyState
-              icon={BookOpen}
-              title={t('academicTitle')}
-              description={t('coursesEmptyNotice')}
-              actionText={t('btnExploreCourses')}
-              onAction={() => navigate('/academic')}
-            />
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {courses.slice(0, 3).map((course, idx) => (
-                <CourseCard
-                  key={course.id}
-                  course={course}
-                  index={idx}
-                  onSelect={() => navigate('/academic')}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 5. Featured Real Projects & Practice */}
+      {/* 4. Featured Real Projects & Practice */}
       <section id="projects-section" className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-[var(--color-border-subtle)]">
           <div>
@@ -667,6 +602,71 @@ export const HomePage: React.FC = () => {
                   <DirectionalArrow className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 5. Academic Curriculum Snapshot */}
+      <section id="academic-section" className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-[var(--color-border-subtle)]">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-mono text-[var(--color-secondary)] mb-1">
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{termDisplay}</span>
+            </div>
+            <h2 className="text-2xl font-bold text-[var(--color-text)] tracking-tight">
+              {t('academicTitle')}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate('/academic')}
+            className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] transition-colors cursor-pointer self-start md:self-auto focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] rounded-sm"
+          >
+            <span>{courses.length === 7 ? t('heroViewAllCourses') : t('btnExploreCourses')}</span>
+            <DirectionalArrow className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div aria-live="polite">
+          {coursesError ? (
+            <div className="p-6 rounded-2xl border border-red-500/30 bg-red-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-red-400 font-semibold text-sm">
+                  <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{t('publicLoadErrorTitle')}</span>
+                </div>
+                <p className="text-xs text-[var(--color-text-muted)]">{t('publicLoadErrorDesc')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={loadHomeData}
+                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg border border-red-400/40 bg-red-500/10 text-xs font-medium text-[var(--color-text)] hover:bg-red-500/20 transition-colors cursor-pointer shrink-0"
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t('retryAction')}</span>
+              </button>
+            </div>
+          ) : coursesLoading && courses.length === 0 ? (
+            <EmptyState
+              icon={BookOpen}
+              title={t('academicTitle')}
+              description={t('coursesEmptyNotice')}
+              actionText={t('btnExploreCourses')}
+              onAction={() => navigate('/academic')}
+            />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {courses.slice(0, 3).map((course, idx) => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  index={idx}
+                  onSelect={() => navigate('/academic')}
+                />
+              ))}
             </div>
           )}
         </div>
