@@ -430,7 +430,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
         {/* 2b. Case study: decisions, what broke, and what works today */}
         {caseStudy && (
           <section className="pt-8 border-t border-[var(--color-border-subtle)] space-y-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-2">
               <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)]">
                 {isRtl ? 'قرارات واللي اتكسر' : 'Decisions & what broke'}
               </h2>
@@ -477,13 +477,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
                         {isRtl ? decision.choiceAr : decision.choiceEn}
                       </p>
                       <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] mr-2">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] me-2">
                           {isRtl ? 'ليه' : 'Why'}
                         </span>
                         {isRtl ? decision.whyAr : decision.whyEn}
                       </p>
                       <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-primary)] mr-2">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-primary)] me-2">
                           {isRtl ? 'المقابل' : 'Cost'}
                         </span>
                         {isRtl ? decision.tradeoffAr : decision.tradeoffEn}
@@ -506,13 +506,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
                         {isRtl ? item.symptomAr : item.symptomEn}
                       </p>
                       <p className="text-[var(--color-text-muted)] leading-relaxed">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-subtle)] mr-2">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-subtle)] me-2">
                           {isRtl ? 'السبب' : 'Cause'}
                         </span>
                         {isRtl ? item.causeAr : item.causeEn}
                       </p>
                       <p className="text-[var(--color-text-muted)] leading-relaxed">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] mr-2">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-secondary)] me-2">
                           {isRtl ? 'الإصلاح' : 'Fix'}
                         </span>
                         {isRtl ? item.fixAr : item.fixEn}
