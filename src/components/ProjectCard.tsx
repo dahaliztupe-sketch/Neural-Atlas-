@@ -14,6 +14,10 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
   const { isRtl, t, navigate } = useApp();
+  const projectEvidence = getProjectEvidence(project.id);
+  const projectState = isRtl
+    ? projectEvidence?.stateAr || projectEvidence?.stateEn
+    : projectEvidence?.stateEn || projectEvidence?.stateAr;
 
   const handleCardClick = () => {
     if (onSelect) {
@@ -82,6 +86,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
         <p className="text-sm text-[var(--color-text-muted)] leading-relaxed mb-5">
           {isRtl ? project.descriptionAr : project.descriptionEn}
         </p>
+
+        {projectState && (
+          <p className="mb-5 border-l-2 border-[var(--color-border)] pl-3 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <span className="mr-1 font-mono text-[10px] uppercase tracking-wide text-[var(--color-text-subtle)]">
+              {t('cardStateLabel')}
+            </span>
+            {projectState}
+          </p>
+        )}
 
         {project.technologies.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-subtle)] mb-6">

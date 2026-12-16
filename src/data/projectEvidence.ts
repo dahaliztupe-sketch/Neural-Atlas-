@@ -21,6 +21,14 @@ export interface ProjectEvidenceImage {
 
 export interface ProjectEvidence {
   images: ProjectEvidenceImage[];
+  /**
+   * One line, in the owner's own words, on what actually runs today and what is
+   * still open. Written from the work itself, not from the pitch: it lives in
+   * code because it describes the build, and a CMS record edited months ago
+   * should not be able to overwrite it with a smoother sentence.
+   */
+  stateEn?: string;
+  stateAr?: string;
   /** Correct code host for the project, used when the CMS record is stale. */
   repoUrl?: string;
   /** Where the project actually runs, when the CMS record is stale or empty. */
@@ -45,6 +53,10 @@ export const PROJECT_EVIDENCE: Record<string, ProjectEvidence> = {
         captionAr: 'صفحة المشاريع مع التصفية',
       },
     ],
+    stateEn:
+      'Runs: 7 published entries read from Firestore, full Arabic and English routing, and a 404 that is a real 404 on the new Cloudflare host. Still open: admin sign-in only works from the Netlify origin, because the Firebase browser key is pinned to a fixed list of referrers.',
+    stateAr:
+      'شغّال: 7 مدخلات منشورة بتُقرأ من Firestore، وواجهة عربي/إنجليزي كاملة، و404 حقيقي على هوست Cloudflare الجديد. لسه مفتوح: تسجيل دخول الأدمن بيعمل من دومين Netlify بس، لأن مفتاح Firebase مقيّد بقائمة أصول ثابتة.',
     repoUrl: 'https://github.com/dahaliztupe-sketch/Neural-Atlas-',
     liveUrl: 'https://neural-atlas-abdalrahman.netlify.app',
   },
@@ -65,6 +77,10 @@ export const PROJECT_EVIDENCE: Record<string, ProjectEvidence> = {
         captionAr: 'صفحة المجموعات على الحاسب',
       },
     ],
+    stateEn:
+      'Runs: a storefront template with collections, a cart and a delivery form. Still open: no real products, no payment and no customers, so it is a practice build rather than a running store.',
+    stateAr:
+      'شغّال: قالب متجر فيه مجموعات وسلة ونموذج توصيل. لسه مفتوح: مفيش منتجات حقيقية ولا دفع ولا عملاء، فهو تدريب مش متجر شغّال.',
   },
   'kalmeron-two': {
     images: [
@@ -76,6 +92,38 @@ export const PROJECT_EVIDENCE: Record<string, ProjectEvidence> = {
         captionAr: 'الصفحة الرئيسية بالعربية على الحاسب',
       },
     ],
+    stateEn:
+      'Runs: Arabic chat and Google sign-in in production. Still open: payments never went live, and development is paused.',
+    stateAr:
+      'شغّال: محادثة عربية وتسجيل دخول بجوجل في الإنتاج. لسه مفتوح: المدفوعات ما اشتغلتش، والتطوير متوقف مؤقتًا.',
+  },
+  'death-valley-os': {
+    images: [],
+    stateEn:
+      'Runs: the sixty-month game loop with offline saves, written in Kotlin and Compose. Still open: no release build or APK, and it has not been tried on a real phone.',
+    stateAr:
+      'شغّال: حلقة اللعب عبر ستين شهر مع حفظ أوفلاين، مكتوبة بـ Kotlin وCompose. لسه مفتوح: مفيش بناء إصدار ولا APK، ولسه ما اتجربش على موبايل حقيقي.',
+  },
+  'free-work': {
+    images: [],
+    stateEn:
+      "Runs: separate contractor, assistant, supervisor and admin accounts, publishing tomorrow's places and applying for them. Still open: no real contractor has worked a day on it yet.",
+    stateAr:
+      'شغّال: حسابات منفصلة للمقاول والمساعد والمشرفين والأدمن، بتنشر أماكن بكرة والتقديم عليها. لسه مفتوح: مفيش مقاول حقيقي اشتغل عليه يوم كامل لسه.',
+  },
+  'jarvis-ai-assistant': {
+    images: [],
+    stateEn:
+      'Concept only: the boundaries and the workflows are written down. Still open: there is no running code, so there is nothing to try.',
+    stateAr:
+      'فكرة مكتوبة بس: الحدود ومسارات العمل موثّقة. لسه مفتوح: مفيش كود شغّال، فمفيش حاجة تتجرب.',
+  },
+  'cpp-problem-solving': {
+    images: [],
+    stateEn:
+      'Practice, not a product: C++ problem sets with the reasoning written next to each solution. Still open: nothing is deployed, because there is nothing to deploy.',
+    stateAr:
+      'تدريب مش منتج: مسائل C++ وكل حل مكتوب جنبه سبب اختياره. لسه مفتوح: مفيش حاجة منشورة، لأن مفيش حاجة تتنشر.',
   },
 };
 
