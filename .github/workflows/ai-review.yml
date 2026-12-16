@@ -1,8 +1,8 @@
 name: ai-review
 
+# Manual only in this repository: it is private, and the free Actions allowance is
+# shared with the CI workflows here. Run it by hand when the allowance is fresh.
 on:
-  pull_request:
-    types: [opened, ready_for_review]
   workflow_dispatch:
     inputs:
       pr_number:
@@ -11,12 +11,11 @@ on:
         type: string
 
 concurrency:
-  group: ai-review-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: ai-review-${{ inputs.pr_number }}
   cancel-in-progress: true
 
 jobs:
   review:
-    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -37,7 +36,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          PR_NUMBER: ${{ inputs.pr_number }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-4-hydrogen,gemini-4-flash,gemini-2.5-flash' }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-4-hydrogen,gemini-flash-lite-latest,gemini-3.5-flash' }}
           MAX_FILES: ${{ vars.MAX_FILES || '5' }}
