@@ -1,6 +1,20 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getFirestore, Firestore, doc, getDoc } from 'firebase/firestore/lite';
-import firebaseConfig from '../../firebase-applet-config.json';
+import rawFirebaseConfig from '../../firebase-applet-config.json';
+
+/**
+ * The browser API key can be supplied by the host instead of the committed
+ * config. It is a public value either way (every visitor downloads it), but
+ * keeping the deploy's own key out of the repository means rotating or
+ * restricting it is a settings change, not a code change.
+ */
+// `import.meta.env` exists only under Vite; the node test runner has no such
+// object, so read it defensively rather than crashing at import time.
+const viteEnv = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env;
+const envApiKey = viteEnv?.VITE_FIREBASE_API_KEY?.trim();
+const firebaseConfig = envApiKey
+  ? { ...rawFirebaseConfig, apiKey: envApiKey }
+  : rawFirebaseConfig;
 
 export { firebaseConfig };
 
