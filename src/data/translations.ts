@@ -1,7 +1,7 @@
 export const TRANSLATIONS = {
   en: {
-    siteBrand: 'Neural Atlas',
-    siteName: 'Neural Atlas',
+    siteBrand: 'Abdalrahman Mostafa',
+    siteName: 'Abdalrahman Mostafa',
     siteTagline: 'Personal Learning & Academic Journey',
     navHome: 'Home',
     navAbout: 'About',
@@ -522,8 +522,8 @@ export const TRANSLATIONS = {
     adminContactEmailLabel: 'Contact email (local Connect display only · never saved to Firestore)',
   },
   ar: {
-    siteBrand: 'Neural Atlas',
-    siteName: 'أطلس الشبكات العصبية',
+    siteBrand: 'Abdalrahman Mostafa',
+    siteName: 'عبدالرحمن مصطفى',
     siteTagline: 'مسيرة التعلّم والرحلة الأكاديمية',
     navHome: 'الرئيسية',
     navAbout: 'عنّي',

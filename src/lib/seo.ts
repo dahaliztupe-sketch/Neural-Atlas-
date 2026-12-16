@@ -32,7 +32,7 @@ function buildBreadcrumbList(params: {
       {
         '@type': 'ListItem',
         position: 1,
-        name: language === 'ar' ? 'الرئيسية' : 'Neural Atlas',
+        name: language === 'ar' ? 'الرئيسية' : 'Abdalrahman Mostafa',
         item: homeUrl,
       },
       {
@@ -214,7 +214,7 @@ export function buildStructuredDataJsonLd(input: StructuredSeoInput): Record<str
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Neural Atlas',
+    name: 'Abdalrahman Mostafa',
     description,
     inLanguage: langCode,
     url: canonicalUrl,

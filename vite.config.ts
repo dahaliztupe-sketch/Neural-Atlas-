@@ -106,8 +106,8 @@ export default defineConfig(({ mode }) => {
         },
         manifest: {
           id: '/',
-          name: 'Neural Atlas — Abdalrahman Mostafa',
-          short_name: 'Neural Atlas',
+          name: 'Abdalrahman Mostafa',
+          short_name: 'Abdalrahman',
           description:
             'Bilingual personal learning portfolio of Abdalrahman Mostafa, Intelligent Computing student at Al-Azhar University.',
           theme_color: '#050811',

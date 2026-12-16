@@ -109,7 +109,7 @@ export const Header: React.FC = () => {
             navigate('/');
           }}
           className="inline-flex items-center min-h-[44px] text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] rounded-lg px-1"
-          aria-label="Neural Atlas"
+          aria-label="Abdalrahman Mostafa"
         >
           <BrandLogo size="sm" showWordmark />
         </a>
@@ -236,7 +236,7 @@ export const Header: React.FC = () => {
 
           <div className="pt-3 border-t border-[var(--color-border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-subtle)]">
             <div className="flex flex-col gap-0.5">
-              <span>Neural Atlas · {isRtl ? publicProfile.nameAr : publicProfile.nameEn}</span>
+              <span>{isRtl ? publicProfile.nameAr : publicProfile.nameEn}</span>
               <span className="font-mono text-[11px]">{language.toUpperCase()} · {theme.toUpperCase()}</span>
             </div>
             <PWAInstallButton compact />

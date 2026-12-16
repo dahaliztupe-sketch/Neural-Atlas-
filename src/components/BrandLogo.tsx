@@ -96,7 +96,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
       {showWordmark && (
         <span className="font-sans font-bold tracking-tight whitespace-nowrap text-[var(--color-text)]">
-          Neural Atlas
+          Abdalrahman Mostafa
         </span>
       )}
     </span>
