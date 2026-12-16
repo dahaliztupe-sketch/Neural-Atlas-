@@ -26,8 +26,8 @@ test('a deployment URL in the repo field is shown as a live site, never as the r
     repoUrl: 'https://neural-atlas-one.vercel.app',
   });
 
-  assert.equal(stale.repoUrl, 'https://github.com/dahaliztupe-sketch/Neural-Atlas-');
-  assert.equal(stale.liveUrl, 'https://neural-atlas-abdalrahman.netlify.app');
+  assert.equal(stale.repoUrl, 'https://github.com/dahaliztupe-sketch/abdalrahmanmostafa');
+  assert.equal(stale.liveUrl, 'https://abdalrahman-neural-atlas.pages.dev');
 
   const unrelated = resolveProjectLinks({
     id: 'not-in-evidence',

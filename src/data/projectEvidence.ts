@@ -45,8 +45,8 @@ export const PROJECT_EVIDENCE: Record<string, ProjectEvidence> = {
         captionAr: 'صفحة المشاريع مع التصفية',
       },
     ],
-    repoUrl: 'https://github.com/dahaliztupe-sketch/Neural-Atlas-',
-    liveUrl: 'https://neural-atlas-abdalrahman.netlify.app',
+    repoUrl: 'https://github.com/dahaliztupe-sketch/abdalrahmanmostafa',
+    liveUrl: 'https://abdalrahman-neural-atlas.pages.dev',
   },
   wanasbrand: {
     images: [

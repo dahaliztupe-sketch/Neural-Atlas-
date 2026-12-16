@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://neural-atlas-abdalrahman.netlify.app/sitemap.xml
+Sitemap: https://abdalrahman-neural-atlas.pages.dev/sitemap.xml
