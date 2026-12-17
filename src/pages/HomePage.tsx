@@ -159,6 +159,26 @@ export const HomePage: React.FC = () => {
     });
   }, [projects]);
 
+  // The selected strip is curated from every public project, not from the
+  // featured list: Free Work is the project with the most real evidence and it
+  // is filtered out of the featured grid by its status type.
+  const selectedProjects = useMemo(() => {
+    const preferred = ['neural-atlas', 'free-work', 'wanasbrand'];
+    const pool = projects.filter((p) => p.visibility !== 'internal_archive');
+    const find = (slug: string) =>
+      pool.find(
+        (p) => p.id === slug || (p as ProjectItem & { slug?: string }).slug === slug
+      );
+    const picked = preferred.map(find).filter(Boolean) as ProjectItem[];
+    const rest = pool.filter((p) => !picked.includes(p));
+    return [...picked, ...rest].slice(0, 3);
+  }, [projects]);
+
+  const remainingProjects = useMemo(
+    () => featuredProjects.filter((p) => !selectedProjects.includes(p)),
+    [featuredProjects, selectedProjects]
+  );
+
   const highlightedTracks = useMemo(() => {
     const source =
       publicProfile.learningTracks && publicProfile.learningTracks.length > 0
@@ -419,71 +439,6 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Obsidian Portfolio Evidence Strip (Cleanly positioned below Hero Split) */}
-        <aside className="relative z-10 mt-10 pointer-events-auto" aria-label={t('heroPanelTitle')}>
-          <div className="na-mineral-card rounded-2xl overflow-hidden">
-            <div className="px-5 py-3 border-b border-[var(--color-border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[var(--color-secondary)] uppercase tracking-wider font-semibold">
-                  {t('heroPanelEyebrow')}
-                </span>
-                <span aria-hidden="true" className="text-[var(--color-text-subtle)]">·</span>
-                <h2 className="text-xs font-semibold text-[var(--color-text)]">
-                  {t('heroPanelTitle')}
-                </h2>
-              </div>
-              <span className="text-[11px] font-mono text-[var(--color-text-subtle)]">
-                {termDisplay}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-[var(--color-border-subtle)]">
-              <button
-                type="button"
-                onClick={() => navigate('/academic')}
-                className="px-5 py-4 text-start hover:bg-[var(--color-surface-hover)] transition-colors flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--color-primary)]"
-              >
-                <span className="flex items-center gap-2.5 text-xs font-medium text-[var(--color-text)]">
-                  <Layers className="w-4 h-4 text-[var(--color-secondary)] shrink-0" aria-hidden="true" />
-                  <span>{t('navAcademic')}</span>
-                </span>
-                <span className="font-mono text-sm font-semibold text-[var(--color-secondary)] tabular-nums shrink-0">
-                  {courseCountDisplay}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate('/projects')}
-                className="px-5 py-4 text-start hover:bg-[var(--color-surface-hover)] transition-colors flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--color-primary)]"
-              >
-                <span className="flex items-center gap-2.5 text-xs font-medium text-[var(--color-text)]">
-                  <Code2 className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
-                  <span>{t('navProjects')}</span>
-                </span>
-                <span className="font-mono text-sm font-semibold text-[var(--color-primary)] tabular-nums shrink-0">
-                  {projectCountDisplay}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate('/milestones')}
-                className="px-5 py-4 text-start hover:bg-[var(--color-surface-hover)] transition-colors flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--color-primary)]"
-              >
-                <span className="flex items-center gap-2.5 text-xs font-medium text-[var(--color-text-muted)]">
-                  <Flag className="w-4 h-4 text-[var(--color-text-subtle)] shrink-0" aria-hidden="true" />
-                  <span>{t('heroPanelNotesMilestones')}</span>
-                </span>
-                <span className="text-[11px] font-mono text-[var(--color-text-subtle)] tabular-nums shrink-0 text-end">
-                  {notes.length + milestones.length > 0
-                    ? `${String(notes.length + milestones.length).padStart(2, '0')}`
-                    : t('heroPanelReadyEmpty')}
-                </span>
-              </button>
-            </div>
-          </div>
-        </aside>
 
         {/* 3. Verified Learning & Study Tracks (strictly excluding paused tracks marked inactive) */}
         <div className="relative z-10 mt-6 grid grid-cols-1 md:grid-cols-3 gap-5 pointer-events-auto">
@@ -520,6 +475,40 @@ export const HomePage: React.FC = () => {
           })}
         </div>
       </section>
+
+      {/* 3b. Selected work: the three projects with the most evidence, directly under the hero */}
+      {selectedProjects.length > 0 && (
+        <section
+          id="selected-work-section"
+          className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto mt-10"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-[var(--color-border-subtle)]">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--color-secondary)] mb-1">
+                <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isRtl ? 'أعمال مختارة' : 'SELECTED WORK'}</span>
+              </div>
+              <h2 className="text-2xl font-bold text-[var(--color-text)] tracking-tight">
+                {isRtl ? 'ثلاثة أشياء بنيتها، واللي اتكسر فيها' : 'Three things I built, and what broke in them'}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/projects')}
+              className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] transition-colors cursor-pointer self-start md:self-auto focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] rounded-sm"
+            >
+              <span>{isRtl ? 'كل المشاريع' : 'All projects'}</span>
+              <DirectionalArrow className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {selectedProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 4. Featured Real Projects & Practice */}
       <section id="projects-section" className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto">
@@ -579,7 +568,7 @@ export const HomePage: React.FC = () => {
           ) : (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {featuredProjects.slice(0, 4).map((project) => (
+                {remainingProjects.slice(0, 4).map((project) => (
                   <ProjectCard key={project.id} project={project} />
                 ))}
               </div>
