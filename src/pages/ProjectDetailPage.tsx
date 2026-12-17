@@ -24,7 +24,6 @@ import {
   AlertCircle,
   RefreshCw,
   ExternalLink,
-  Calendar,
   Share2,
   Check,
   EyeOff,
@@ -293,15 +292,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projectId 
                   ? t('badgeNeedsConfirmation')
                   : t('badgePrototype')}
               </span>
-              {publishedDate && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{t('projectPublishedDateLabel')}: {publishedDate}</span>
-                  </span>
-                </>
-              )}
+              {/* The publish date is not shown: the CMS records carried a
+                  placeholder date that was never the real one, and a wrong
+                  date under a project is worse than no date. */}
               {updatedDate && updatedDate !== publishedDate && (
                 <>
                   <span aria-hidden="true">·</span>
