@@ -300,7 +300,7 @@ export const HomePage: React.FC = () => {
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center lg:min-h-[540px] pointer-events-none">
           {/* Leading Identity & Narrative Column */}
-          <div className="lg:col-span-6 space-y-6 text-start py-2 pointer-events-auto">
+          <div className="lg:col-span-12 max-w-3xl space-y-6 text-start py-2 pointer-events-auto">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--color-secondary)]">
               <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="text-[var(--color-text-muted)]">
@@ -360,83 +360,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Trailing Showcase Column: Open Upper Viewport for 3D Astrolabe + Compact Bottom HUD */}
-          <div className="lg:col-span-6 flex flex-col justify-end lg:min-h-[540px] lg:pt-64 pointer-events-none">
-            <div
-              data-testid="astrolabe-inspector"
-              data-active-node={activeNodeId}
-              className="pointer-events-auto na-mineral-card rounded-2xl p-3.5 sm:p-4 space-y-2.5"
-              role="group"
-              aria-label={t('heroAstrolabeSelectAria')}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-subtle)]">
-                  {t('heroAstrolabeHudEyebrow')}
-                </span>
-
-                <div
-                  role="tablist"
-                  aria-label={t('heroAstrolabeSelectAria')}
-                  className="inline-flex items-center gap-1 p-1 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-solid)]"
-                >
-                  {(['cs-problem-solving', 'experimental-systems', 'intelligent-computing'] as const).map(
-                    (nodeId) => {
-                    const isSelected = activeNodeId === nodeId;
-                    return (
-                      <button
-                        key={nodeId}
-                        type="button"
-                        role="tab"
-                        data-testid={`astrolabe-tab-${nodeId}`}
-                        aria-selected={isSelected}
-                        onClick={() => setSelectedNodeId(nodeId)}
-                        onMouseEnter={() => setHoveredNodeId(nodeId)}
-                        onMouseLeave={() => setHoveredNodeId(null)}
-                        onFocus={() => setHoveredNodeId(nodeId)}
-                        onBlur={() => setHoveredNodeId(null)}
-                        className={`px-2.5 py-2 min-h-[44px] rounded-lg text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] ${
-                          isSelected
-                            ? 'bg-[#7c3aed] text-white font-semibold'
-                            : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
-                        }`}
-                      >
-                        {nodeDisplayMap[nodeId].shortLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-[var(--color-border-subtle)]">
-                <div className="space-y-1 min-w-0">
-                  <div className={`text-[11px] font-mono uppercase tracking-wider ${activeNodeDisplay.accentClass}`}>
-                    {activeNodeDisplay.eyebrow}
-                  </div>
-                  <h2 className="text-sm font-semibold text-[var(--color-text)] truncate">
-                    {activeNodeDisplay.title}
-                  </h2>
-                  <p className="text-xs text-[var(--color-text-muted)] line-clamp-2 leading-relaxed">
-                    {activeNodeDisplay.summary}
-                  </p>
-                </div>
-
-                {activeNodeConfig && (
-                  <button
-                    type="button"
-                    onClick={() => navigate(activeNodeTarget.route)}
-                    className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-hover)] hover:border-[var(--color-primary)] text-xs font-semibold text-[var(--color-text)] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                  >
-                    <span>{resolvedAstrolabeCtaLabel}</span>
-                    <DirectionalArrow className="w-3.5 h-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-
-              <p className="hidden lg:block text-[11px] font-mono text-[var(--color-text-subtle)]">
-                {t('heroAstrolabeHint')}
-              </p>
-            </div>
-          </div>
         </div>
 
 
@@ -597,6 +520,89 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. Academic Curriculum Snapshot */}
+      {/* Astrolabe: kept, but moved below the work it used to hide */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto mt-10">
+        <div className="lg:max-w-2xl">
+            {/* Trailing Showcase Column: Open Upper Viewport for 3D Astrolabe + Compact Bottom HUD */}
+            <div className="lg:col-span-6 flex flex-col justify-end lg:min-h-[540px] lg:pt-64 pointer-events-none">
+              <div
+                data-testid="astrolabe-inspector"
+                data-active-node={activeNodeId}
+                className="pointer-events-auto na-mineral-card rounded-2xl p-3.5 sm:p-4 space-y-2.5"
+                role="group"
+                aria-label={t('heroAstrolabeSelectAria')}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-subtle)]">
+                    {t('heroAstrolabeHudEyebrow')}
+                  </span>
+
+                  <div
+                    role="tablist"
+                    aria-label={t('heroAstrolabeSelectAria')}
+                    className="inline-flex items-center gap-1 p-1 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-solid)]"
+                  >
+                    {(['cs-problem-solving', 'experimental-systems', 'intelligent-computing'] as const).map(
+                      (nodeId) => {
+                      const isSelected = activeNodeId === nodeId;
+                      return (
+                        <button
+                          key={nodeId}
+                          type="button"
+                          role="tab"
+                          data-testid={`astrolabe-tab-${nodeId}`}
+                          aria-selected={isSelected}
+                          onClick={() => setSelectedNodeId(nodeId)}
+                          onMouseEnter={() => setHoveredNodeId(nodeId)}
+                          onMouseLeave={() => setHoveredNodeId(null)}
+                          onFocus={() => setHoveredNodeId(nodeId)}
+                          onBlur={() => setHoveredNodeId(null)}
+                          className={`px-2.5 py-2 min-h-[44px] rounded-lg text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] ${
+                            isSelected
+                              ? 'bg-[#7c3aed] text-white font-semibold'
+                              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
+                          }`}
+                        >
+                          {nodeDisplayMap[nodeId].shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-[var(--color-border-subtle)]">
+                  <div className="space-y-1 min-w-0">
+                    <div className={`text-[11px] font-mono uppercase tracking-wider ${activeNodeDisplay.accentClass}`}>
+                      {activeNodeDisplay.eyebrow}
+                    </div>
+                    <h2 className="text-sm font-semibold text-[var(--color-text)] truncate">
+                      {activeNodeDisplay.title}
+                    </h2>
+                    <p className="text-xs text-[var(--color-text-muted)] line-clamp-2 leading-relaxed">
+                      {activeNodeDisplay.summary}
+                    </p>
+                  </div>
+
+                  {activeNodeConfig && (
+                    <button
+                      type="button"
+                      onClick={() => navigate(activeNodeTarget.route)}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-hover)] hover:border-[var(--color-primary)] text-xs font-semibold text-[var(--color-text)] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                    >
+                      <span>{resolvedAstrolabeCtaLabel}</span>
+                      <DirectionalArrow className="w-3.5 h-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+
+                <p className="hidden lg:block text-[11px] font-mono text-[var(--color-text-subtle)]">
+                  {t('heroAstrolabeHint')}
+                </p>
+              </div>
+            </div>
+        </div>
+      </section>
+
       <section id="academic-section" className="max-w-6xl mx-auto px-4 sm:px-6 pointer-events-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-[var(--color-border-subtle)]">
           <div>
