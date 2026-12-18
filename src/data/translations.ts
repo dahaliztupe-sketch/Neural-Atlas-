@@ -264,7 +264,7 @@ export const TRANSLATIONS = {
     // Editorial Evidence-First Atlas, Accessibility & Recovery
     skipToContent: 'Skip to main content',
     heroHeadlineLead: 'Abdalrahman Mostafa',
-    heroHeadlineAccent: 'First-year Intelligent Computing Student. I build small web projects with AI-assisted tools and write about what I learn.',
+    heroHeadlineAccent: 'First-year Intelligent Computing student. I build small working apps, keep the broken parts in the notes, and learn in public.',
     heroPanelEyebrow: 'PORTFOLIO LEDGER',
     heroPanelTitle: 'Evidence-First Academic Record',
     heroPanelAcademicCourses: '7 First-Semester Courses (Owner-Provided)',
@@ -786,7 +786,7 @@ export const TRANSLATIONS = {
     // Editorial Evidence-First Atlas, Accessibility & Recovery
     skipToContent: 'تخطّي إلى المحتوى الرئيسي',
     heroHeadlineLead: 'عبدالرحمن مصطفى',
-    heroHeadlineAccent: 'طالب بالسنة الأولى في الحوسبة الذكية. أبني مشاريع ويب صغيرة بمساعدة أدوات الذكاء الاصطناعي، وأكتب عمّا أتعلّم.',
+    heroHeadlineAccent: 'طالب سنة أولى حوسبة ذكية. أبني تطبيقات صغيرة شغّالة، وأسجّل اللي اتكسr في الملاحظات، وأتعلّم على المكشوف.',
     heroPanelEyebrow: 'سجل المحفظة',
     heroPanelTitle: 'توثيق أكاديمي قائم على الشفافية',
     heroPanelAcademicCourses: '٧ مقررات للفصل الأول (مدخلة من صاحب الموقع)',
