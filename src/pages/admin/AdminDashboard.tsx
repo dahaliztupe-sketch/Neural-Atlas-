@@ -40,6 +40,8 @@ import {
   validateMilestoneForSave,
 } from '../../services/contentRepository';
 import { formatFirestoreUserError } from '../../lib/validation';
+import { evaluateProjectCardReadiness } from '../../lib/cardReadiness';
+import { getProjectEvidence } from '../../data/projectEvidence';
 import {
   Lock,
   ShieldAlert,
@@ -519,6 +521,18 @@ export const AdminDashboard: React.FC = () => {
       publishedAt: editingProject.publishedAt,
     };
 
+    if (record.publicationStatus === 'published' && record.visibility === 'public') {
+      const readiness = evaluateProjectCardReadiness(editingProject, {
+        hasEvidenceImage: Boolean(
+          getProjectEvidence(editingProject.slug || editingProject.id)?.images.length
+        ),
+      });
+      if (readiness.blockingMissing.length > 0) {
+        showMessage('error', `${t('adminCardPublishBlocked')} ${t('adminCardPublishBlockedHint')}`);
+        return;
+      }
+    }
+
     const validation = validateProjectForSave(record);
     if (!validation.valid) {
       showMessage('error', validation.error || t('adminInvalidUrlsError'));
@@ -710,6 +724,18 @@ export const AdminDashboard: React.FC = () => {
     type: 'project' | 'course' | 'note' | 'milestone'
   ) => {
     const newStatus = item.publicationStatus === 'published' ? 'draft' : 'published';
+    if (type === 'project' && newStatus === 'published') {
+      const project = item as ProjectRecord;
+      if (project.visibility === 'public') {
+        const readiness = evaluateProjectCardReadiness(project, {
+          hasEvidenceImage: Boolean(getProjectEvidence(project.slug || project.id)?.images.length),
+        });
+        if (readiness.blockingMissing.length > 0) {
+          showMessage('error', `${t('adminCardPublishBlocked')} ${t('adminCardPublishBlockedHint')}`);
+          return;
+        }
+      }
+    }
     try {
       if (type === 'project') {
         await saveProject({ ...(item as ProjectRecord), publicationStatus: newStatus }, item.id);

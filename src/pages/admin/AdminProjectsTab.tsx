@@ -3,6 +3,8 @@ import { Plus, Search } from 'lucide-react';
 import { ProjectRecord } from '../../types';
 import { useApp } from '../../context/AppContext';
 import { PublicationBadge, RecordActions } from './AdminShared';
+import { evaluateProjectCardReadiness, PROJECT_CARD_FIELDS, ProjectCardField } from '../../lib/cardReadiness';
+import { getProjectEvidence } from '../../data/projectEvidence';
 
 interface AdminProjectsTabProps {
   projects: ProjectRecord[];
@@ -23,6 +25,13 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
 }) => {
   const { t, isRtl } = useApp();
   const [search, setSearch] = useState('');
+
+  const cardFieldLabels: Record<ProjectCardField, string> = {
+    screenshot: t('adminCardFieldScreenshotShort'),
+    status: t('adminCardFieldStatusShort'),
+    role: t('adminCardFieldRoleShort'),
+    link: t('adminCardFieldLinkShort'),
+  };
 
   const filteredProjects = projects.filter((p) => {
     const q = search.trim().toLowerCase();
@@ -108,6 +117,25 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                 >
                   {isRtl ? p.titleEn : p.titleAr}
                 </p>
+                {(() => {
+                  const readiness = evaluateProjectCardReadiness(p, {
+                    hasEvidenceImage: Boolean(getProjectEvidence(p.slug || p.id)?.images.length),
+                  });
+                  const missing = PROJECT_CARD_FIELDS.filter((field) => !readiness.checks[field]).map(
+                    (field) => cardFieldLabels[field]
+                  );
+                  return (
+                    <p
+                      className={`text-[10px] font-mono ${
+                        readiness.ready ? 'text-emerald-400' : 'text-amber-400'
+                      }`}
+                    >
+                      {readiness.ready
+                        ? t('adminCardReadinessReady')
+                        : `${t('adminCardReadinessMissing')}: ${missing.join(' · ')}`}
+                    </p>
+                  );
+                })()}
               </div>
 
               <RecordActions

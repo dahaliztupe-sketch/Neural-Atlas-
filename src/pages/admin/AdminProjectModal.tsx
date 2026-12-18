@@ -6,6 +6,8 @@ import { isValidUrl, sanitizeSlug } from '../../services/contentRepository';
 import { OptimizedImage } from '../../components/OptimizedImage';
 import { ADMIN_INPUT_CLASS, ADMIN_LABEL_CLASS } from './AdminShared';
 import { MarkdownEditorField } from './MarkdownEditorField';
+import { evaluateProjectCardReadiness, PROJECT_CARD_FIELDS, ProjectCardField } from '../../lib/cardReadiness';
+import { getProjectEvidence } from '../../data/projectEvidence';
 import { useModalFocusTrap } from '../../hooks/useModalFocusTrap';
 
 const LazyMarkdownRenderer = lazy(() =>
@@ -39,6 +41,20 @@ export const AdminProjectModal: React.FC<AdminProjectModalProps> = ({
   useModalFocusTrap(dialogRef, true);
 
   const resolvedSlug = sanitizeSlug(project.slug || project.titleEn || '');
+
+  const evidence = getProjectEvidence(project.slug || project.id);
+  const readiness = evaluateProjectCardReadiness(project, {
+    hasEvidenceImage: Boolean(evidence?.images.length),
+  });
+  const cardFieldLabels: Record<ProjectCardField, string> = {
+    screenshot: t('adminCardFieldScreenshot'),
+    status: t('adminCardFieldStatus'),
+    role: t('adminCardFieldRole'),
+    link: t('adminCardFieldLink'),
+  };
+  const missingCardFields = PROJECT_CARD_FIELDS.filter((field) => !readiness.checks[field]).map(
+    (field) => cardFieldLabels[field]
+  );
   const hasSlugCollision = Boolean(!project.id && resolvedSlug && existingSlugs.includes(resolvedSlug));
 
   const seoPreviewTitle =
@@ -115,6 +131,36 @@ export const AdminProjectModal: React.FC<AdminProjectModalProps> = ({
               <X className="w-5 h-5" />
             </button>
           </div>
+        </div>
+
+        <div className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-solid)] p-3.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+            <span className="text-[var(--color-text-subtle)]">{t('adminCardReadinessTitle')}</span>
+            <span
+              className={
+                readiness.ready
+                  ? 'text-emerald-400 font-semibold'
+                  : 'text-amber-400 font-semibold'
+              }
+            >
+              {readiness.ready
+                ? t('adminCardReadinessReady')
+                : `${t('adminCardReadinessMissing')}: ${missingCardFields.length}/${PROJECT_CARD_FIELDS.length}`}
+            </span>
+          </div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono">
+            {PROJECT_CARD_FIELDS.map((field) => (
+              <li
+                key={field}
+                className={
+                  readiness.checks[field] ? 'text-emerald-400' : 'text-amber-400'
+                }
+              >
+                <span aria-hidden="true">{readiness.checks[field] ? '✓' : '!'}</span>{' '}
+                {cardFieldLabels[field]}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {modalView === 'preview' ? (

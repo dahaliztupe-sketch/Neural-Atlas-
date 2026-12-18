@@ -3,6 +3,17 @@
 All notable changes to **Neural Atlas** are documented in this file.  
 Earlier phase-by-phase engineering logs and audit snapshots are preserved under [`docs/archive/`](./docs/archive/).
 
+## [Unreleased] — Project cards editable from the panel, with a readiness gate
+
+### Added
+- **Card readiness in Admin Studio (`src/lib/cardReadiness.ts`, `AdminProjectModal.tsx`, `AdminProjectsTab.tsx`, `AdminDashboard.tsx`)**: Every project card is checked against the owner's four content requirements — a real screenshot (record cover image or a build-time capture), a clear status label, the owner's actual role, and a link when one exists. The editor and the project list show what is missing, and publishing a `public` card is refused while the status label or the role is absent. No word counts, no required numbers.
+- **Tests (`src/lib/cardReadiness.test.ts`)**: 7 cases covering the ready card, build-time captures, each blocking field, warning-only fields, one-language sufficiency, and a non-HTTP link.
+
+### Unchanged
+- **Firestore rules**: `firestore.rules` is untouched. Publishing stays owner-only (`isOwner()` with `email_verified` and the exact owner address), and public reads still require `publicationStatus == 'published' && visibility == 'public'`. The readiness gate is an authoring guard in the panel, not a relaxation of any rule.
+
+---
+
 ## [1.3.0] — Personal Knowledge Library, CS50x Week 3 Alignment & Baseline Sync
 
 ### Added
