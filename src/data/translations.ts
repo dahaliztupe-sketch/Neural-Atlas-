@@ -786,7 +786,7 @@ export const TRANSLATIONS = {
     // Editorial Evidence-First Atlas, Accessibility & Recovery
     skipToContent: 'تخطّي إلى المحتوى الرئيسي',
     heroHeadlineLead: 'عبدالرحمن مصطفى',
-    heroHeadlineAccent: 'طالب سنة أولى حوسبة ذكية. أبني تطبيقات صغيرة شغّالة، وأسجّل اللي اتكسr في الملاحظات، وأتعلّم على المكشوف.',
+    heroHeadlineAccent: 'طالب سنة أولى حوسبة ذكية. أبني تطبيقات صغيرة شغّالة، وأسجّل اللي اتكسر في الملاحظات، وأتعلّم على المكشوف.',
     heroPanelEyebrow: 'سجل المحفظة',
     heroPanelTitle: 'توثيق أكاديمي قائم على الشفافية',
     heroPanelAcademicCourses: '٧ مقررات للفصل الأول (مدخلة من صاحب الموقع)',
