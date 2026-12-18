@@ -8,7 +8,12 @@ test('project evidence points at files that exist in the build', () => {
   const entries = Object.entries(PROJECT_EVIDENCE);
   assert.ok(entries.length > 0);
   for (const [projectId, evidence] of entries) {
-    assert.ok(evidence.images.length > 0, `${projectId} has no images`);
+    // A project with no public deployment has nothing to capture, so it carries
+    // a state line instead of an image. One of the two has to be there.
+    assert.ok(
+      evidence.images.length > 0 || Boolean(evidence.stateEn || evidence.stateAr),
+      `${projectId} has neither a capture nor a state line`
+    );
     for (const image of evidence.images) {
       assert.ok(image.altEn && image.altAr, `${image.src} is missing an alt in one language`);
       assert.ok(
@@ -16,6 +21,13 @@ test('project evidence points at files that exist in the build', () => {
         `${image.src} is referenced but not present in public/`
       );
     }
+  }
+});
+
+test('a state line exists in both languages', () => {
+  for (const [projectId, evidence] of Object.entries(PROJECT_EVIDENCE)) {
+    if (!evidence.stateEn && !evidence.stateAr) continue;
+    assert.ok(evidence.stateEn && evidence.stateAr, `${projectId} state line is missing one language`);
   }
 });
 
